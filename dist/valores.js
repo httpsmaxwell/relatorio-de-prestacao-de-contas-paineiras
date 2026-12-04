@@ -32,7 +32,7 @@ const colors = ['var(--s1)','var(--s2)','var(--s3)'];
 function barPanel(target,{labels,datasets,formatter,initial=labels.length-1,kind='columns',unit='reais',filter=false}) {
   const decimals=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
   let selected=initial;
-  target.innerHTML='<div class="plot-control"><label>Mês <select class="plot-period"></select></label></div><p class="plot-unit">Valores em '+unit+'. Toque ou passe o cursor sobre uma coluna para ver os valores do mês.</p><div class="plot-host"></div><div class="value-strip" aria-live="polite"></div>';
+  target.innerHTML='<div class="plot-control"><label>Mês <select class="plot-period"></select></label></div><p class="plot-unit">Valores em '+unit+'. Toque no gráfico para manter os valores selecionados abaixo dele.</p><div class="plot-host"></div><div class="value-strip" aria-live="polite"></div>';
   const control=target.querySelector('.plot-control');
   const period=target.querySelector('.plot-period');
   const plot=target.querySelector('.plot-host');
@@ -48,6 +48,7 @@ function barPanel(target,{labels,datasets,formatter,initial=labels.length-1,kind
     const displayed=category?[datasets[Number(category.value)]]:datasets;
     drawLabeledChart(plot,{labels,datasets:displayed,kind,selected,reveal:reveal===true,
       formatter:unit==='reais'?value=>decimals.format(value/100):value=>plain.format(value),
+      detailFormatter:formatter,
       axisFormatter:unit==='reais'?value=>plain.format(Math.round(value/100)):value=>plain.format(Math.round(value)),
       maximum:category?Math.ceil(Math.max(...datasets.flatMap(item=>item.values))/500000)*500000:undefined,
       onSelect:index=>{selected=index;render();}

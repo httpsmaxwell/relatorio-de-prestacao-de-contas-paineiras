@@ -124,6 +124,11 @@ section[id]{scroll-margin-top:5rem}
 .plot-tip strong{display:block;margin-bottom:.15rem}
 .plot-tip span{display:block}
 .plot-tip i{display:inline-block;width:.6rem;height:.6rem;border-radius:2px;margin-right:.4rem}
+.plot-reading{display:flex;flex-wrap:wrap;gap:.35rem 1rem;align-items:baseline;margin:.35rem 0 .6rem;padding:.65rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font-size:.95rem;font-variant-numeric:tabular-nums}
+.plot-reading[hidden]{display:none}
+.plot-reading strong{flex-basis:100%}
+.plot-reading i{display:inline-block;width:.65rem;height:.65rem;border-radius:2px;margin-right:.4rem}
+.plot-reading b{white-space:nowrap}
 .plot-control{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin:.5rem 0}
 .plot-control select,.library-top select,.filter-row select{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:.35rem .5rem;margin-left:.3rem;min-height:38px}
 .plot-unit{color:var(--muted);font-size:.88rem;margin:.3rem 0}

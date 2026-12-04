@@ -4,7 +4,7 @@
   - Largura confortável: mostra o valor de todas as colunas.
   - Tela estreita (modo compacto): ajusta as colunas ao contêiner, sem rolagem,
     e rotula só o mês selecionado. Os demais valores aparecem no tooltip.
-  - Tooltip ao passar o mouse/tocar; clique seleciona o mês (onSelect).
+  - O mouse mostra uma prévia. Toque, clique ou teclado mantêm a leitura selecionada.
 */
 function drawLabeledChart(target, options) {
   let host = target.querySelector('.plot-scroll');
@@ -13,8 +13,13 @@ function drawLabeledChart(target, options) {
     host.className = 'plot-scroll';
     host.tabIndex = 0;
     host.setAttribute('aria-label', 'Gráfico interativo. Toque ou use as setas para consultar os valores.');
-    target.replaceChildren(host);
+    const reading = document.createElement('div');
+    reading.className = 'plot-reading';
+    reading.setAttribute('role', 'status');
+    reading.hidden = true;
+    target.replaceChildren(host, reading);
   }
+  if (target._chartOptions && options.selected === null) target._chartReading = null;
   target._chartOptions = options;
   paintChart(target, host);
   if (!target._chartObserver && 'ResizeObserver' in window) {
@@ -31,7 +36,9 @@ function drawLabeledChart(target, options) {
 
 function paintChart(target, host) {
   const {labels, datasets, kind = 'columns', formatter, axisFormatter, selected = 0,
-    onSelect, minimum, maximum, reveal = false, columnSpacing = 122, columnWidth = 30} = target._chartOptions;
+    onSelect, minimum, maximum, reveal = false, columnSpacing = 122, columnWidth = 30,
+    detailLabels = labels, detailFormatter = formatter} = target._chartOptions;
+  const reading = target.querySelector('.plot-reading');
   const multi = datasets.length > 1;
   const fullStride = kind === 'line' ? 103 : (multi ? columnSpacing : 103);
   const fullOffset = 83, fullGutter = 27;
@@ -110,9 +117,12 @@ function paintChart(target, host) {
 
   const svg = host.querySelector('svg');
   const tip = host.querySelector('.plot-tip');
+  const readingMarkup = index =>
+    '<strong>' + detailLabels[index] + '</strong>' + datasets.map(item =>
+      '<span><i aria-hidden="true" style="background:' + item.color + '"></i>' +
+      item.name + ' <b>' + detailFormatter(item.values[index]) + '</b></span>').join('');
   const showTip = index => {
-    tip.innerHTML = '<strong>' + labels[index] + '</strong>' + datasets.map(item =>
-      '<span><i style="background:' + item.color + '"></i>' + item.name + ' <b>' + formatter(item.values[index]) + '</b></span>').join('');
+    tip.innerHTML = readingMarkup(index);
     tip.hidden = false;
     const ratio = svg.getBoundingClientRect().width / width;
     const half = tip.offsetWidth / 2;
@@ -120,6 +130,7 @@ function paintChart(target, host) {
     tip.style.left = left + 'px';
   };
   svg.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || target._chartReading != null) return;
     const hit = event.target.closest('[data-index]');
     if (hit) showTip(Number(hit.dataset.index)); else tip.hidden = true;
   });
@@ -128,30 +139,48 @@ function paintChart(target, host) {
   if (reveal && selected !== null && host.scrollWidth > host.clientWidth) {
     host.scrollLeft = Math.max(0, x(selected) - host.clientWidth / 2);
   }
-  let keyboardIndex = selected ?? -1;
+  function showReading(index) {
+    reading.hidden = false;
+    reading.innerHTML = readingMarkup(index);
+  }
+  if (target._chartReading != null) {
+    target._chartReading = selected ?? target._chartReading;
+    showReading(target._chartReading);
+  } else {
+    reading.hidden = true;
+    reading.textContent = '';
+  }
+
+  function pick(index, scrollToPoint = false) {
+    target._chartReading = index;
+    tip.hidden = true;
+    if (scrollToPoint) {
+      const center = x(index) * svg.getBoundingClientRect().width / width;
+      if (center < host.scrollLeft || center > host.scrollLeft + host.clientWidth) {
+        host.scrollLeft = Math.max(0, center - host.clientWidth / 2);
+      }
+    }
+    onSelect?.(index);
+    // Some consumers redraw this SVG in onSelect; their new paint restores the reading.
+    if (host.contains(svg)) showReading(index);
+  }
   host.onkeydown = event => {
     if (event.key === 'Escape') {
       tip.hidden = true;
+      target._chartReading = null;
+      reading.hidden = true;
+      reading.textContent = '';
       return;
     }
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
     event.preventDefault();
     const step = event.key === 'ArrowRight' ? 1 : -1;
-    keyboardIndex = keyboardIndex < 0 ? (step > 0 ? 0 : labels.length - 1) : (keyboardIndex + step + labels.length) % labels.length;
-    if (onSelect) onSelect(keyboardIndex);
-    else {
-      const center = x(keyboardIndex) * svg.getBoundingClientRect().width / width;
-      if (center < host.scrollLeft || center > host.scrollLeft + host.clientWidth) {
-        host.scrollLeft = Math.max(0, center - host.clientWidth / 2);
-      }
-      showTip(keyboardIndex);
-    }
+    const current = target._chartReading ?? selected ?? (step > 0 ? -1 : 0);
+    pick((current + step + labels.length) % labels.length, true);
   };
   host.onclick = event => {
     const hit = event.target.closest('[data-index]');
     if (!hit) return;
-    const index = Number(hit.dataset.index);
-    if (onSelect) onSelect(index);
-    else showTip(index);
+    pick(Number(hit.dataset.index));
   };
 }
