@@ -1,4 +1,4 @@
-"""Regenera o painel, a mensagem e o PDF a partir do registro público em Markdown."""
+"""Regenera o painel e o PDF a partir do registro público em Markdown."""
 from dataclasses import dataclass
 from html import escape
 from pathlib import Path
@@ -110,20 +110,9 @@ def generate_html(items):
         for code, action in PRIORITY.items()
     ) + "</ol>"
     ordered = sorted(items.values(), key=lambda item: (item.status == "conciliado", item.priority != "alta", item.code))
-    whatsapp = """Oi, comissão! Atualizamos a conferência das contas de janeiro a setembro de 2026.
-
-• Nova cota: os valores divulgados caem R$ 15,01 (3,79% na integral e 4,04% na pontual). Pedir a ata, o cálculo dos 7,02% anunciados e o primeiro boleto atualizado.
-• Fundo de reserva: previsão de R$ 59.123,97 em nove meses e transferência localizada de R$ 48.443,00. Pedir o registro mês a mês e quais meses entraram nessa transferência.
-• Portaria e limpeza: pedir a lista de dias e postos atendidos em junho, a confirmação de quitação do PIX de R$ 11.681,29 e a correção da nota que menciona outro condomínio.
-• Água: pedir faturas de 2026, leituras e o histórico do responsável pelo pagamento. O orçamento previa R$ 85.500,00 em nove meses.
-• Já esclarecido: os R$ 70,84 do seguro foram discriminados como encargos. As duas duplicidades de energia, de R$ 1.501,64 no total, foram compensadas.
-
-Os valores a conciliar ainda precisam de conferência nos documentos originais. Painel com fontes, situação e próximos pedidos:
-""" + SITE + "/#pendencias"
     for region, body in (
         ("prioridades", priorities),
         ("itens", "\n".join(map(card, ordered))),
-        ("whatsapp", f'<textarea id="whatsapp-text" readonly rows="8">{escape(whatsapp)}</textarea>'),
     ):
         start, end = f"<!-- {region}:inicio -->", f"<!-- {region}:fim -->"
         if contents.count(start) != 1 or contents.count(end) != 1:

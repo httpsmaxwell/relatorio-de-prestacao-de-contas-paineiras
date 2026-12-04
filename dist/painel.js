@@ -3,13 +3,11 @@
 const dashboard = document.getElementById('pendencias');
 const filters = document.getElementById('panel-filters');
 const filterBox = document.getElementById('panel-filter-box');
-const sharePanel = document.getElementById('resumo-whatsapp');
 const cards = [...dashboard.querySelectorAll('.tracked-issue')];
 const theme = document.getElementById('issue-theme');
 const status = document.getElementById('issue-status');
 const priority = document.getElementById('issue-priority');
 const copyStatus = document.getElementById('copy-status');
-const message = document.getElementById('whatsapp-text');
 
 function applyFilters() {
   let count = 0;
@@ -26,11 +24,6 @@ function applyFilters() {
 }
 
 function openLinkedItem() {
-  if (location.hash === '#resumo-whatsapp') {
-    sharePanel.open = true;
-    sharePanel.scrollIntoView({ block: 'start', behavior: 'instant' });
-    return;
-  }
   const card = cards.find(item => location.hash === '#' + item.id);
   if (!card) return;
   if (card.hidden) {
@@ -70,24 +63,17 @@ async function copyText(text) {
 
 filters.hidden = false;
 filterBox.hidden = false;
-if (location.hash !== '#resumo-whatsapp') sharePanel.open = false;
 filters.addEventListener('change', applyFilters);
 filters.addEventListener('submit', event => event.preventDefault());
 for (const button of dashboard.querySelectorAll('[data-copy]')) button.hidden = false;
 dashboard.addEventListener('click', async event => {
   const button = event.target.closest('[data-copy]');
   if (!button) return;
-  const isMessage = button.dataset.copy === 'whatsapp';
   const item = button.closest('.tracked-issue');
   const link = item?.querySelector('.actions a');
   copyStatus.textContent = '';
-  if (await copyText(isMessage ? message.value : link.href)) {
-    copyStatus.textContent = isMessage ? 'Resumo copiado. Pode colar no WhatsApp.' : 'Link do item copiado.';
-  } else if (isMessage) {
-    message.focus();
-    message.select();
-    copyStatus.textContent = 'Selecione Copiar no menu do celular para copiar o resumo.';
-  } else {
+  if (await copyText(link.href)) copyStatus.textContent = 'Link do item copiado.';
+  else {
     link.focus();
     copyStatus.textContent = 'Abra o link deste item e copie o endereço pelo navegador.';
   }

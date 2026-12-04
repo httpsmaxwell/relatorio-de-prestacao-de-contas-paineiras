@@ -336,7 +336,7 @@ body{transition:background-color .35s,color .35s}
 .panel-actions{margin:.5rem 0 .9rem}
 .panel-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
 .panel-filters label{display:flex;flex-direction:column;gap:.2rem;font-size:.88rem;font-weight:700}
-.panel-filters select,#whatsapp-text{max-width:100%;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:.45rem .6rem;font:inherit}
+.panel-filters select{max-width:100%;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:.45rem .6rem;font:inherit}
 .panel-filters select{min-height:44px;font-size:1rem}
 .tracked-issue{scroll-margin-top:105px}
 .tracked-issue summary{grid-template-columns:minmax(0,1fr) auto auto}
@@ -345,9 +345,6 @@ body{transition:background-color .35s,color .35s}
 .issue-badges{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
 .pill.conciliada{background:var(--soft);color:var(--jade)}
 .issue-priority{font-weight:700}
-.share-panel{margin-top:1rem}
-.share-panel summary{font-weight:750}
-#whatsapp-text{width:100%;margin:.35rem 0 .6rem;line-height:1.5;resize:vertical}
 #copy-status:empty{display:none}
 #copy-status{color:var(--jade);font-weight:700}
 .panel-copy-fallback{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
@@ -375,7 +372,6 @@ body{transition:background-color .35s,color .35s}
 .plain-glossary{margin:.4rem 0}
 .plain-glossary dt{font-weight:750;margin:.8rem 0 .12rem}
 .plain-glossary dd{margin:0;color:var(--muted)}
-.share-panel{scroll-margin-top:100px}
 
 /* Resumo e visão mês a mês */
 #inicio .hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:.7rem clamp(1.5rem,5vw,4rem)}

@@ -20,4 +20,4 @@ Após modificar as tabelas públicas de consumo ou os pagamentos selecionados em
 
 O registro público em dist/relatorios/registro-pendencias-2026.md contém a situação, o fato conferido e o pedido para cada ID. Antes de editar, compare com o registro local do projeto e publique apenas informações apropriadas para circulação. Revise a data e as chamadas curtas quando houver uma nova rodada.
 
-Execute python scripts/gerar_painel.py (Python com ReportLab) para recriar os cartões do início, os 19 itens do painel, a mensagem para WhatsApp e dist/relatorios/painel-pendencias-2026.pdf. O script mantém os links de cada item pelo ID e conserva os arquivos do restante do portal. Se um ID for incluído ou removido, atualize os metadados correspondentes no script.
+Execute python scripts/gerar_painel.py (Python com ReportLab) para recriar os cartões do início, os 19 itens do painel e dist/relatorios/painel-pendencias-2026.pdf. O script mantém os links de cada item pelo ID e conserva os arquivos do restante do portal. Se um ID for incluído ou removido, atualize os metadados correspondentes no script.
