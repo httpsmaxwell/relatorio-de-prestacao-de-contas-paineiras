@@ -40,6 +40,7 @@ function initEnergyExplorer(){
 
   function compare(){
     const bill=energyBills[Number(billing.value)];
+    el('energy-compare-period').textContent=bill.period+' · consumo em kWh';
     const indices=energyUnits.map((_,index)=>index).filter(index=>scope.value==='towers'?index<6:index>=6);
     const values=indices.map(index=>bill.entries[index][0]);
     const peak=Math.max(...energyBills.flatMap(month=>indices.map(index=>month.entries[index][0])));

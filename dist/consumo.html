@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Consumo | Vista das Paineiras</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b4a3c"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Vista das Paineiras"><meta property="og:title" content="Consumo | Vista das Paineiras"><meta property="og:description" content="Prestação de contas do Vista das Paineiras, janeiro a setembro de 2026."><meta property="og:image" content="https://prestacao-de-contas-paineiras.netlify.app/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><script src="theme.js?v=acessibilidade-2026"></script><link rel="stylesheet" href="styles.css?v=acessibilidade-2026"><script src="graficos.js?v=ajustes-responsivos-1" defer></script>
-<script src="energia.js?v=mes-faturado" defer></script><script src="valores.js?v=ajustes-responsivos-1" defer></script>
+<script src="energia.js?v=energia-setembro" defer></script><script src="valores.js?v=energia-setembro" defer></script>
 </head>
 <body data-page="consumo">
 <a class="skip" href="#principal">Ir para o conteúdo</a>
@@ -29,11 +29,12 @@
 </section>
 <section id="energia" aria-labelledby="kwh-title">
 <div class="panel">
-<h2 id="kwh-title">Energia por torre e área comum</h2>
-<p>Compare as seis torres no mesmo mês faturado ou selecione as áreas comuns.</p>
+<h2 id="kwh-title">Consumo de energia por torre (kWh)</h2>
+<p>O mês faturado atualiza as colunas de consumo das seis torres ou das áreas comuns. Para ver os valores pagos em reais por torre, <a href="#sept-energy">consulte setembro</a>, o mês com esse detalhamento no portal.</p>
 <p class="billing-note"><strong>Por que dezembro aparece e os kWh vão só até agosto?</strong> Os gastos em reais seguem o mês do pagamento. Janeiro inclui contas de dezembro, e os R$ 7.361,00 pagos em setembro foram de faturas de agosto. Como o gráfico em kWh segue o mês faturado, ele termina em agosto, a última competência localizada nos PDFs.</p>
 <div class="filter-row"><label for="energy-billing">Mês faturado</label><select id="energy-billing"></select><label for="energy-scope">Unidades</label><select id="energy-scope"><option value="towers">Seis torres</option><option value="common">Áreas comuns</option></select></div>
-<p class="plot-unit">Valores em kWh. Selecione uma coluna para atualizar o histórico da unidade. Em telas pequenas, deslize para ver todas as colunas.</p>
+<p class="plot-unit" id="energy-compare-period"></p>
+<p class="plot-unit">Toque em uma coluna para ver o consumo e atualizar o histórico da unidade.</p>
 <div id="energy-compare-chart"></div>
 <details class="table-toggle"><summary>Ver valores e páginas das faturas deste mês</summary><div id="energy-month-table"></div></details>
 </div>
@@ -46,7 +47,7 @@
 </div>
 </section>
 <section aria-labelledby="sept-energy">
-<div class="panel"><h2 id="sept-energy">Dez contas de energia pagas em setembro</h2><p>As faturas são de agosto e somam R$ 7.361,00. Nove PIX foram feitos em 08/09 e o boleto da Torre 6 foi pago em 30/09.</p><details class="table-toggle"><summary>Ver valores por torre e área comum</summary><div id="sept-energy-table"></div></details><p><a href="relatorios/Relatorio-final-janeiro-a-setembro-2026.pdf#page=16">Relatório final, p. 16. Faturas no PDF de setembro, pp. 147–164 e 329–330</a></p></div>
+<div class="panel"><h2 id="sept-energy">Dez contas de energia pagas em setembro</h2><p>As faturas são de agosto e somam R$ 7.361,00. Nove PIX foram feitos em 08/09 e o boleto da Torre 6 foi pago em 30/09.</p><h3>Quanto foi pago por torre em setembro</h3><div id="sept-tower-chart"></div><details class="table-toggle"><summary>Ver valores por torre e área comum</summary><div id="sept-energy-table"></div></details><p><a href="relatorios/Relatorio-final-janeiro-a-setembro-2026.pdf#page=16">Relatório final, p. 16. Faturas no PDF de setembro, pp. 147–164 e 329–330</a></p></div>
 </section>
 <section id="agua" aria-labelledby="titulo-agua">
 <div class="panel"><h2 id="titulo-agua">Água e esgoto nas contas</h2>

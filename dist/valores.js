@@ -96,4 +96,15 @@ if(article==='consumo'){
     ['Iluminação interna',61339,'163–164'],['Torre 6',30946,'329–330']
   ];
   document.querySelector('#sept-energy-table').innerHTML=rowsTable(['Unidade','Pago','Páginas no original'],september.map(([name,value,ref])=>[name,asMoney(value),ref]));
+  const towers = september.filter(([name]) => name.startsWith('Torre')).sort(([a], [b]) => a.localeCompare(b, 'pt-BR'));
+  const towerChart = document.getElementById('sept-tower-chart');
+  const showTower = selected => drawLabeledChart(towerChart, {
+    labels: towers.map(([name]) => name.replace('Torre ', 'T')),
+    detailLabels: towers.map(([name]) => name + ' · pago em setembro de 2026'),
+    datasets: [{name: 'Pago', color: 'var(--s1)', values: towers.map(([, amount]) => amount)}],
+    formatter: asMoney,
+    axisFormatter: cents => 'R$ ' + plain.format(Math.round(cents / 100)),
+    minimum: 0, selected, showSelection: true, readingFirst: true, onSelect: showTower
+  });
+  showTower(0);
 }
