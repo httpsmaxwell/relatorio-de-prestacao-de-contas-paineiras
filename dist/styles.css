@@ -322,3 +322,22 @@ body{transition:background-color .35s,color .35s}
 .plot-sel{transition:x .25s}
 .plot-tip{animation:fade-in .15s ease}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-inner>*,.plot-enter *,.issue[open] .issue-body{animation:none!important}.plot-enter polyline{stroke-dasharray:none;stroke-dashoffset:0}}
+
+/* Leitura e navegação em telas estreitas */
+@media(max-width:900px){
+  .top nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.25rem;margin:0;padding:0;overflow:visible;mask-image:none;-webkit-mask-image:none}
+  .top nav a{display:grid;place-items:center;min-height:44px;padding:.35rem .2rem;text-align:center;white-space:normal;line-height:1.15;font-size:.82rem}
+  .top{position:relative}
+}
+@media(max-width:620px){
+  .shell{width:calc(100% - 24px)}
+  .panel,.chart-panel,.plot-host,.metrics article,.issue-body{min-width:0}
+  .panel{padding:.8rem}
+  .segments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .segments button{min-height:44px;padding:.35rem .25rem;line-height:1.15;font-size:.8rem}
+  .plot-control select,.chart-selection select,.library-top select,.filter-row select,.detail-main select{min-height:44px;max-width:100%;font-size:1rem}
+  .chart-selection,.value-strip{overflow-wrap:anywhere}
+  .plot-tip{max-width:calc(100% - 8px);white-space:normal}
+  .metrics article{flex-wrap:wrap;gap:.25rem .65rem}
+  .metrics strong{font-size:clamp(1.05rem,5vw,1.2rem)}
+}

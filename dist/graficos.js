@@ -12,7 +12,7 @@ function drawLabeledChart(target, options) {
     host = document.createElement('div');
     host.className = 'plot-scroll';
     host.tabIndex = 0;
-    host.setAttribute('aria-label', 'Gráfico. Use as opções acima para escolher o mês.');
+    host.setAttribute('aria-label', 'Gráfico interativo. Toque ou use as setas para consultar os valores.');
     target.replaceChildren(host);
   }
   target._chartOptions = options;
@@ -41,8 +41,9 @@ function paintChart(target, host) {
   const offset = compact ? (avail < 460 ? 46 : 52) : fullOffset;
   const gutter = compact ? 8 : fullGutter;
   const room = compact ? Math.floor((avail - offset - gutter) / labels.length * 100) / 100 : fullStride;
-  const clamped = compact && room < 26;
-  const stride = compact ? Math.max(26, room) : fullStride;
+  const minStride = labels.every(label => String(label).length <= 3) ? 23 : 30;
+  const clamped = compact && room < minStride;
+  const stride = compact ? Math.max(minStride, room) : fullStride;
   const width = offset + gutter + stride * labels.length;
   const crowded = compact && labels.some(l => String(l).length * 6.6 > stride - 4);
   const split = label => { const t = String(label); const i = t.search(/[ \/]/); return i > 0 && crowded ? [t.slice(0, i + (t[i] === '/' ? 1 : 0)), t.slice(i + (t[i] === '/' ? 1 : 1))] : [t]; };
@@ -115,7 +116,7 @@ function paintChart(target, host) {
     tip.hidden = false;
     const ratio = svg.getBoundingClientRect().width / width;
     const half = tip.offsetWidth / 2;
-    const left = Math.min(Math.max(x(index) * ratio, half + 4), host.scrollWidth - half - 4);
+    const left = Math.min(Math.max(x(index) * ratio, host.scrollLeft + half + 4), host.scrollLeft + host.clientWidth - half - 4);
     tip.style.left = left + 'px';
   };
   svg.addEventListener('pointermove', event => {
@@ -127,8 +128,30 @@ function paintChart(target, host) {
   if (reveal && selected !== null && host.scrollWidth > host.clientWidth) {
     host.scrollLeft = Math.max(0, x(selected) - host.clientWidth / 2);
   }
+  let keyboardIndex = selected ?? -1;
+  host.onkeydown = event => {
+    if (event.key === 'Escape') {
+      tip.hidden = true;
+      return;
+    }
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    const step = event.key === 'ArrowRight' ? 1 : -1;
+    keyboardIndex = keyboardIndex < 0 ? (step > 0 ? 0 : labels.length - 1) : (keyboardIndex + step + labels.length) % labels.length;
+    if (onSelect) onSelect(keyboardIndex);
+    else {
+      const center = x(keyboardIndex) * svg.getBoundingClientRect().width / width;
+      if (center < host.scrollLeft || center > host.scrollLeft + host.clientWidth) {
+        host.scrollLeft = Math.max(0, center - host.clientWidth / 2);
+      }
+      showTip(keyboardIndex);
+    }
+  };
   host.onclick = event => {
     const hit = event.target.closest('[data-index]');
-    if (hit && onSelect) onSelect(Number(hit.dataset.index));
+    if (!hit) return;
+    const index = Number(hit.dataset.index);
+    if (onSelect) onSelect(index);
+    else showTip(index);
   };
 }
