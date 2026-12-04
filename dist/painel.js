@@ -11,6 +11,10 @@ const copyStatus = document.getElementById('copy-status');
 const shortcuts = document.getElementById('issue-shortcuts');
 const showAll = document.getElementById('issue-show-all');
 const compactIssues = matchMedia('(max-width: 620px)');
+const wideIssues = matchMedia('(min-width: 1100px)');
+const issueDetail = document.getElementById('issue-detail');
+const detailTitle = document.getElementById('issue-detail-title');
+let selectedCard = null;
 let usingInitialPriority = true;
 
 function syncInitialPriority() {
@@ -31,11 +35,51 @@ function applyFilters() {
   document.getElementById('issue-count').textContent = count + ' de ' + cards.length + ' itens';
   document.getElementById('issue-empty').hidden = count !== 0;
   showAll.hidden = count === cards.length;
+  if (wideIssues.matches && (!selectedCard || selectedCard.hidden)) syncIssueDetail();
   for (const chip of shortcuts.querySelectorAll('button')) {
     const select = chip.dataset.field === 'status' ? status : priority;
     chip.setAttribute('aria-pressed', String(select.value === chip.dataset.value));
   }
 }
+
+function showIssueDetail(card) {
+  if (selectedCard === card) return;
+  if (selectedCard) {
+    selectedCard.append(issueDetail.querySelector('.issue-body'));
+    selectedCard.querySelector('summary').removeAttribute('aria-controls');
+    selectedCard.classList.remove('issue-current');
+    if (wideIssues.matches) selectedCard.open = false;
+  }
+  selectedCard = card;
+  issueDetail.hidden = card === null;
+  if (!card) return;
+  const summary = card.querySelector('summary');
+  summary.setAttribute('aria-controls', issueDetail.id);
+  card.classList.add('issue-current');
+  detailTitle.textContent = summary.querySelector('strong').textContent;
+  issueDetail.append(card.querySelector('.issue-body'));
+}
+
+function syncIssueDetail() {
+  if (!wideIssues.matches) {
+    showIssueDetail(null);
+    return;
+  }
+  const openCards = cards.filter(card => card.open && !card.hidden);
+  const card = openCards[0] || cards.find(item => !item.hidden) || null;
+  showIssueDetail(card);
+  if (card) card.open = true;
+  for (const other of openCards) if (other !== card) other.open = false;
+}
+
+for (const card of cards) {
+  card.addEventListener('toggle', event => {
+    if (event.target !== card || !wideIssues.matches) return;
+    if (card.open && !card.hidden) showIssueDetail(card);
+    else if (selectedCard === card) showIssueDetail(null);
+  });
+}
+wideIssues.addEventListener('change', syncIssueDetail);
 
 function openLinkedItem() {
   const card = cards.find(item => location.hash === '#' + item.id);
@@ -46,6 +90,7 @@ function openLinkedItem() {
     applyFilters();
   }
   card.open = true;
+  if (wideIssues.matches) showIssueDetail(card);
   card.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
 
@@ -105,8 +150,8 @@ for (const button of dashboard.querySelectorAll('[data-copy]')) button.hidden = 
 dashboard.addEventListener('click', async event => {
   const button = event.target.closest('[data-copy]');
   if (!button) return;
-  const item = button.closest('.tracked-issue');
-  const link = item?.querySelector('.actions a');
+  const link = button.closest('.actions')?.querySelector('a');
+  if (!link) return;
   copyStatus.textContent = '';
   if (await copyText(link.href)) copyStatus.textContent = 'Link do item copiado.';
   else {

@@ -69,8 +69,8 @@ h3{margin:0;font-size:1.08rem;line-height:1.35;font-weight:700}
 /* Seções */
 .content{padding-bottom:4rem}
 section[id]{scroll-margin-top:5rem}
-.content>section{padding-top:3.4rem}
-.content>section#financeiro{padding-top:2rem}
+:is(.content,.home-document)>section{padding-top:3.4rem}
+:is(.content,.home-document)>section#financeiro{padding-top:2rem}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:1.2rem;margin-bottom:1.2rem}
 .section-head>p{margin:0;color:var(--muted);max-width:26rem;font-size:.95rem}
 
@@ -236,7 +236,7 @@ main{animation:portal-enter .24s ease-out both}
   .shell{width:calc(100% - 32px)}
   .section-head,.insight,.local,.report-banner,.footer-inner{align-items:start;flex-direction:column}
   .footer-inner{padding-block:1rem;gap:.2rem}
-  .content>section{padding-top:2.6rem}
+  :is(.content,.home-document)>section{padding-top:2.6rem}
   .cards-two,.topic-links,.gap-grid{grid-template-columns:1fr}
   .issue summary{grid-template-columns:1fr auto;gap:.45rem}
   .issue summary .pill{grid-row:2;justify-self:start}
@@ -497,4 +497,36 @@ body{transition:background-color .35s,color .35s}
   .bottom-nav,.entry-cards:not([hidden]){display:none!important}
   #entry-table:not([hidden]){display:block}
   .has-bottom-nav{padding-bottom:0}
+}
+
+/* Índice e detalhes lado a lado em notebook */
+.home-index,.issue-detail[hidden]{display:none}
+.home-document{min-width:0}
+.home-totals div:nth-child(n+3){background:var(--accent-soft);border-radius:8px;padding-inline:.45rem}
+.home-totals div:nth-child(n+3) dd{color:var(--green);font-weight:800}
+@media(min-width:1100px){
+  .top-inner.compact-header{min-height:52px}
+  .compact-header .brand .mark{width:32px;height:32px}
+  .compact-header .brand small{display:none}
+  .compact-header .theme-toggle{min-height:40px}
+  .home-content{width:min(1390px,calc(100% - 48px));display:grid;grid-template-columns:minmax(0,142px) minmax(0,1fr);gap:clamp(1rem,2vw,2rem);align-items:start}
+  .home-index:not([hidden]){display:grid;position:sticky;top:82px;gap:.3rem;padding:.55rem;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+  .home-index a{display:flex;align-items:center;min-height:44px;padding:.35rem .45rem;border-left:3px solid transparent;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:650;line-height:1.25}
+  .home-index a:hover,.home-index a[aria-current]{background:var(--accent-soft)}
+  .home-index a[aria-current]{border-color:var(--link)}
+  .issue-split,.report-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.9rem;align-items:start}
+  .issue-split:has(.issue-detail[hidden]){grid-template-columns:minmax(0,1fr)}
+  .issue-detail:not([hidden]){position:sticky;top:82px;min-width:0;padding:.85rem;background:var(--soft);border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}
+  .issue-detail .issue-body{padding:0;min-width:0}
+  .issue-detail .issue-body .table-toggle>summary{display:list-item;list-style:revert;padding:.4rem 0;color:var(--link);font-weight:650;min-height:auto}
+  .issue-detail .issue-body .table-toggle>summary::after{content:none}
+  .issue-current>summary{background:var(--accent-soft);box-shadow:inset 3px 0 var(--link)}
+  .report-links .report-banner{display:grid;justify-content:stretch;grid-template-columns:minmax(0,1fr);gap:.55rem}
+  .report-links .report-banner>.button{justify-self:start}
+  .report-layout .library-top,.report-layout .local{flex-wrap:wrap}
+}
+@media print{
+  .home-index:not([hidden]){display:none}
+  .home-content,.issue-split,.report-layout{display:block}
+  .issue-detail:not([hidden]){position:static}
 }

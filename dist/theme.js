@@ -42,6 +42,40 @@
     markCurrent();
   }
 
+  function installDesktopLayout(bar) {
+    const desktop = matchMedia('(min-width: 1100px)');
+    const index = document.querySelector('.home-index');
+    const links = index ? [...index.querySelectorAll('a')] : [];
+    const sections = links.map(link => document.querySelector(link.hash));
+    let frame = 0;
+    let compact = false;
+    if (index) index.hidden = false;
+
+    function update() {
+      frame = 0;
+      compact = desktop.matches && window.scrollY > (compact ? 40 : 95);
+      bar.classList.toggle('compact-header', compact);
+      if (!index || !desktop.matches) return;
+      const threshold = bar.getBoundingClientRect().bottom + 100;
+      let current = 0;
+      sections.forEach((section, position) => {
+        if (section.getBoundingClientRect().top <= threshold) current = position;
+      });
+      links.forEach((link, position) => {
+        if (position === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+
+    function scheduleUpdate() {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    }
+    desktop.addEventListener('change', scheduleUpdate);
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    update();
+  }
+
   apply(read()==='dark'?'dark':'light');
   document.addEventListener('DOMContentLoaded',function(){
     var bar=document.querySelector('.top-inner');if(!bar)return;
@@ -70,8 +104,9 @@
     b.innerHTML='<svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="t-label"></span>';
     bar.appendChild(b);
     installBottomNavigation();
+    installDesktopLayout(bar);
     if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-      var items=document.querySelectorAll('.content>section,.detail-main>section .panel,.metrics article,.topic-links a,.report-banner,.gap-card,.cards-two .panel,.insight');
+      var items=document.querySelectorAll('.content>section,.home-document>section,.detail-main>section .panel,.metrics article,.topic-links a,.report-banner,.gap-card,.cards-two .panel,.insight');
       var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -6% 0px'});
       items.forEach(function(el){if(el.closest('.reveal'))return;el.classList.add('reveal');io.observe(el)});
     }
