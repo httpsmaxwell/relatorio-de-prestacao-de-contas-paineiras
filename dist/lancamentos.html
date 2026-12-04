@@ -7,7 +7,7 @@
   <meta name="description" content="Busca de lançamentos selecionados nas contas do Vista das Paineiras.">
   <title>Lançamentos selecionados | Vista das Paineiras</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=portal-simples">
+  <link rel="stylesheet" href="styles.css?v=design-2026-12-04">
   <script src="theme.js?v=portal-simples"></script>
   <script src="dados-lancamentos.js" defer></script>
   <script src="lancamentos.js?v=layout-acessivel-4" defer></script>
@@ -35,6 +35,7 @@
           <div><label for="entry-month">Mês do registro</label><select id="entry-month"><option value="">Todos os meses</option></select></div>
           <div><label for="entry-category">Categoria</label><select id="entry-category"><option value="">Todas as categorias</option></select></div>
         </div>
+        <p id="entry-error" class="entry-error" role="alert" hidden>Não foi possível ler os lançamentos locais. Atualize a página ou consulte os relatórios disponíveis abaixo.</p>
         <div class="entry-controls">
           <p id="entry-status" role="status"></p>
           <button type="button" id="entry-export" class="button secondary">Baixar resultados em CSV</button>

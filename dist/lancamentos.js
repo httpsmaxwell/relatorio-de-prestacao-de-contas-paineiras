@@ -4,6 +4,7 @@ const entryQuery = document.getElementById('entry-query');
 const entryMonth = document.getElementById('entry-month');
 const entryCategory = document.getElementById('entry-category');
 const entryStatus = document.getElementById('entry-status');
+const entryError = document.getElementById('entry-error');
 const entryTable = document.getElementById('entry-table');
 const entryRows = document.getElementById('entry-rows');
 const entryCards = document.getElementById('entry-cards');
@@ -11,14 +12,16 @@ const entryExport = document.getElementById('entry-export');
 const entryMoney = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const entryDecimal = new Intl.NumberFormat('pt-BR', { useGrouping: false, minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const searchable = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('pt-BR');
-const entryIndex = publicEntries.map(row => ({
+const recordsAvailable = typeof publicEntries !== 'undefined' && Array.isArray(publicEntries);
+const sourceEntries = recordsAvailable ? publicEntries : [];
+const entryIndex = sourceEntries.map(row => ({
   row,
   text: searchable(row.slice(0, 6).join(' ') + ' ' + entryMoney.format(row[3] / 100))
 }));
 let entrySelection = [];
 
 for (const [select, column] of [[entryMonth, 0], [entryCategory, 1]]) {
-  for (const value of new Set(publicEntries.map(row => row[column]))) {
+  for (const value of new Set(sourceEntries.map(row => row[column]))) {
     select.add(new Option(value, value));
   }
 }
@@ -31,6 +34,15 @@ function entryCell(row, tag, value) {
 }
 
 function renderEntries() {
+  if (!recordsAvailable) {
+    entryError.hidden = false;
+    entryStatus.textContent = '';
+    entryTable.hidden = true;
+    entryCards.hidden = true;
+    entryExport.disabled = true;
+    return;
+  }
+  entryError.hidden = true;
   const phrase = searchable(entryQuery.value.trim()).replace(/\s+/g, ' ');
   entrySelection = entryIndex.filter(({row, text}) =>
     (!entryMonth.value || row[0] === entryMonth.value) &&
@@ -74,7 +86,7 @@ function renderEntries() {
   entryTable.hidden = !rows.length;
   entryExport.disabled = !rows.length;
   const count = rows.length;
-  entryStatus.textContent = count ? `${count} de ${publicEntries.length} lançamentos` :
+  entryStatus.textContent = count ? `${count} de ${sourceEntries.length} lançamentos` :
     'Nenhum lançamento encontrado. Tente outro termo ou filtro.';
 }
 

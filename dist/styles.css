@@ -652,3 +652,189 @@ body{transition:background-color .35s,color .35s}
   .landing-intro .button { width: 100%; }
   .landing-topics { gap: .45rem; }
 }
+
+/* Sistema visual do DESIGN.md: leitura financeira, sem efeitos decorativos. */
+:root {
+  --color-page: #f4f6f4;
+  --color-surface: #fff;
+  --color-text: #14211b;
+  --color-muted: #46564d;
+  --color-line: #cbd5cf;
+  --color-soft: #eaf0ec;
+  --color-brand: #0b4a3c;
+  --color-brand-strong: #083b30;
+  --color-focus: #9a4d00;
+  --color-danger: #8d2418;
+  --color-warning: #75400d;
+  --color-positive: #155b3b;
+  --color-on-brand: #fff;
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --content-max: 70rem;
+  --target-min: 3rem;
+  --radius-control: .375rem;
+  --radius-panel: .5rem;
+  --motion-fast: 160ms;
+  --font-body: system-ui, "Segoe UI", -apple-system, sans-serif;
+  --text-body: 1rem;
+  --text-small: .875rem;
+  --text-title: clamp(1.75rem, 4vw, 2.75rem);
+  --text-amount: clamp(1.5rem, 7vw, 2.25rem);
+  --bg: var(--color-page);
+  --paper: var(--color-surface);
+  --ink: var(--color-text);
+  --muted: var(--color-muted);
+  --line: var(--color-line);
+  --soft: var(--color-soft);
+  --green: var(--color-brand);
+  --jade: var(--color-brand);
+  --lime: var(--color-brand);
+  --rust: var(--color-danger);
+  --negative: var(--color-danger);
+  --btn: var(--color-brand);
+  --btn-ink: var(--color-on-brand);
+  --link: var(--color-brand-strong);
+  --accent-soft: var(--color-soft);
+  --warn: var(--color-warning);
+  --focus: var(--color-focus);
+  --shadow: none;
+  --radius: var(--radius-panel);
+  --hdr: var(--color-brand);
+  --hero-a: var(--color-page);
+  --hero-b: var(--color-page);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  color: var(--color-text);
+  background: var(--color-page);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme="dark"] {
+  --color-page: #0e1713;
+  --color-surface: #151f1a;
+  --color-text: #f2f6f3;
+  --color-muted: #b1c0b8;
+  --color-line: #33433a;
+  --color-soft: #1d2b24;
+  --color-brand: #86d4b5;
+  --color-brand-strong: #9be3c5;
+  --color-focus: #ffc078;
+  --color-danger: #ff9a8d;
+  --color-warning: #f1bd79;
+  --color-positive: #9ae0b5;
+  --color-on-brand: #07150e;
+}
+
+body { overflow-x: clip; }
+.shell { width: min(var(--content-max), calc(100% - var(--space-8))); }
+.top-inner { width: min(82rem, calc(100% - var(--space-8))); }
+.top {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-line);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.top .brand, .top nav a { color: var(--color-text); }
+.top .brand { min-height: var(--target-min); }
+.top .brand small { color: var(--color-muted); }
+.top .mark { background: var(--color-brand); color: var(--color-on-brand); transition: none; }
+.top .brand:hover .mark { transform: none; }
+.top nav a { transition: color var(--motion-fast) ease-out, background-color var(--motion-fast) ease-out; }
+.top nav a:hover, .top nav a.nav-active, .top nav a[aria-current] {
+  color: var(--color-brand-strong);
+  background: var(--color-soft);
+  transform: none;
+}
+.top .theme-toggle { color: var(--color-text); background: var(--color-surface); border-color: var(--color-line); }
+.top .theme-toggle, .top .mobile-menu-toggle { min-height: var(--target-min); }
+.top .theme-toggle:hover { color: var(--color-brand-strong); background: var(--color-soft); }
+.top a:focus-visible, .top button:focus-visible { outline-color: var(--color-focus); }
+.hero, .detail-hero { background: var(--color-page); overflow: visible; }
+.hero::after, .detail-hero::after { content: none; }
+footer { color: var(--color-text); background: var(--color-soft); border-top: 1px solid var(--color-line); }
+.footer-inner, footer a { color: var(--color-text); }
+body, .panel, .metrics article, .issue, .report-banner, .topic-links a, .top,
+.hero, .detail-hero, .table-wrap, .segments button, select, .button {
+  transition: none;
+}
+.panel, .landing-balance, .topic-links a, .metrics article, .issue,
+.report-banner, .table-wrap { box-shadow: none; border-radius: var(--radius-panel); }
+.panel:hover, .report-banner:hover, .issue:hover, .metrics article:hover,
+.topic-links a:hover, .button:hover { box-shadow: none; transform: none; }
+.button:active, .segments button:active, .theme-toggle:active { transform: none; }
+.button, .issue-shortcuts button, #issue-show-all,
+.entry-table th a, .entry-downloads li a, .entry-cards a,
+.bottom-nav a, .tracked-issue .issue-body .table-toggle > summary {
+  min-height: var(--target-min);
+}
+.landing-grid { gap: var(--space-8); padding-block: var(--space-6); }
+.landing-intro > p:not(.eyebrow) { font-size: var(--text-body); }
+.landing-intro > .eyebrow {
+  margin: 0 0 var(--space-2);
+  color: var(--color-muted);
+  font-size: var(--text-body);
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.landing-balance { border-color: var(--color-line); }
+.landing-balance strong { color: var(--color-brand-strong); }
+.landing-topics a { border-radius: var(--radius-panel); }
+.landing-link { min-height: var(--target-min); }
+.metrics strong, .amount, td, .plot-reading, .value-strip { font-variant-numeric: tabular-nums; }
+.plot-unit, .legend span, .source-note, .entry-table th small { color: var(--color-muted); }
+table { font-size: var(--text-body); }
+th, td { padding: var(--space-3) var(--space-4); }
+thead th { color: var(--color-text); }
+.table-wrap { border-color: var(--color-line); }
+:where(button, select, input, .button, .theme-toggle, .top nav a, .issue summary,
+.monthly-filter a, .landing-link, .landing-topics a, .home-index a) {
+  min-height: var(--target-min);
+}
+:where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.top nav a { display: inline-flex; align-items: center; }
+.monthly-filter select, .entry-filters input, .entry-filters select,
+.panel-filters select { min-height: var(--target-min); }
+.metrics article { border: 1px solid var(--color-line); }
+.metrics p, .landing-topics span { color: var(--color-muted); }
+.entry-status, #entry-status { min-height: var(--target-min); color: var(--color-text); }
+.entry-error {
+  padding: var(--space-3);
+  border-left: var(--space-1) solid var(--color-danger);
+  background: var(--color-soft);
+  color: var(--color-danger);
+}
+.plot-enter rect[fill]:not(.plot-hit), .plot-enter polyline[pathLength],
+.reveal.in, .issue[open] .issue-body, details[open] > *:not(summary) { animation: none; }
+
+@media (max-width: 620px) {
+  .shell, .top-inner { width: calc(100% - var(--space-4) * 2); }
+  .landing-grid { gap: var(--space-3); }
+  .landing-balance { padding: var(--space-4); }
+  .landing-balance strong { font-size: var(--text-amount); }
+  .landing-intro .button, .actions .button, .report-banner .button { width: 100%; }
+  .monthly-filter { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .monthly-filter select { width: 100%; }
+  .entry-filters { grid-template-columns: minmax(0, 1fr); }
+  .entry-filters > div:first-child { grid-column: auto; }
+  .entry-controls { align-items: stretch; }
+  .entry-controls .button { width: 100%; }
+  table { font-size: var(--text-body); }
+  th, td { padding: var(--space-2); }
+  .metrics strong { white-space: normal; overflow-wrap: anywhere; }
+}
+
+@media (min-width: 621px) {
+  .entry-table { overflow-x: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}
