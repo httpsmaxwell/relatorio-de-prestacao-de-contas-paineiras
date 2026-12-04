@@ -2,6 +2,8 @@
 
 const dashboard = document.getElementById('pendencias');
 const filters = document.getElementById('panel-filters');
+const filterBox = document.getElementById('panel-filter-box');
+const sharePanel = document.getElementById('resumo-whatsapp');
 const cards = [...dashboard.querySelectorAll('.tracked-issue')];
 const theme = document.getElementById('issue-theme');
 const status = document.getElementById('issue-status');
@@ -24,6 +26,11 @@ function applyFilters() {
 }
 
 function openLinkedItem() {
+  if (location.hash === '#resumo-whatsapp') {
+    sharePanel.open = true;
+    sharePanel.scrollIntoView({ block: 'start', behavior: 'instant' });
+    return;
+  }
   const card = cards.find(item => location.hash === '#' + item.id);
   if (!card) return;
   if (card.hidden) {
@@ -62,6 +69,8 @@ async function copyText(text) {
 }
 
 filters.hidden = false;
+filterBox.hidden = false;
+if (location.hash !== '#resumo-whatsapp') sharePanel.open = false;
 filters.addEventListener('change', applyFilters);
 filters.addEventListener('submit', event => event.preventDefault());
 for (const button of dashboard.querySelectorAll('[data-copy]')) button.hidden = false;

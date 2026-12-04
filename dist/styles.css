@@ -104,10 +104,6 @@ section[id]{scroll-margin-top:5rem}
 .legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem}
 .legend span{font-size:.92rem;font-weight:600}
 .legend span::before,.value-strip span::before{content:"";width:.7rem;height:.7rem;display:inline-block;background:var(--swatch);margin-right:.4rem;border-radius:3px}
-.finance-legend{margin-top:1rem;margin-bottom:.6rem}
-.chart-selection{border:0;border-radius:10px;background:var(--soft);padding:.6rem .8rem;margin:.4rem 0 .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .8rem}
-.chart-selection select{max-width:100%;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.35rem .5rem;margin-left:.3rem;min-height:36px}
-.chart-selection span{display:inline-block;line-height:1.55;font-variant-numeric:tabular-nums;font-weight:650;font-size:.94rem}
 
 /* Gráfico SVG */
 .plot-scroll{position:relative;overflow-x:auto;overflow-y:hidden;max-width:100%;margin-top:.5rem;padding-bottom:.2rem;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
@@ -132,7 +128,6 @@ section[id]{scroll-margin-top:5rem}
 .plot-control{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin:.5rem 0}
 .plot-control select,.library-top select,.filter-row select{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:.35rem .5rem;margin-left:.3rem;min-height:38px}
 .plot-unit{color:var(--muted);font-size:.88rem;margin:.3rem 0}
-.finance-scroll-hint{display:block}
 .value-strip{background:var(--soft);display:flex;gap:.45rem 1.1rem;flex-wrap:wrap;padding:.7rem .9rem;margin-top:.7rem;border-radius:10px;font-variant-numeric:tabular-nums;font-size:.94rem}
 .value-strip b{white-space:nowrap}
 .filter-row{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
@@ -260,7 +255,6 @@ main{animation:portal-enter .24s ease-out both}
   .panel{padding:1rem}
   .metrics article{padding:.9rem 1rem}
   .actions .button,.report-banner .button,.insight a{width:100%}
-  .chart-selection{flex-direction:column;align-items:flex-start}
   .hero-note h2 br{display:none}
   .plot-control{gap:.35rem}
   .month-check .pill{justify-self:start}
@@ -319,14 +313,14 @@ body{transition:background-color .35s,color .35s}
 .hero-inner>*{animation:reveal-down .7s ease both}.hero-inner>*:nth-child(2){animation-delay:.12s}
 /* gráficos */
 .plot-enter rect[fill]:not(.plot-hit){transform-box:fill-box;transform-origin:50% 100%;animation:bar-grow .8s cubic-bezier(.2,.7,.2,1) both}
-.plot-enter polyline{stroke-dasharray:1;stroke-dashoffset:1;animation:line-draw 1.1s ease forwards}
+.plot-enter polyline[pathLength]{stroke-dasharray:1;stroke-dashoffset:1;animation:line-draw 1.1s ease forwards}
 .plot-enter circle{animation:fade-in .5s .9s ease both}
 @keyframes bar-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes line-draw{to{stroke-dashoffset:0}}
 @keyframes fade-in{from{opacity:0}to{opacity:1}}
 .plot-sel{transition:x .25s}
 .plot-tip{animation:fade-in .15s ease}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-inner>*,.plot-enter *,.issue[open] .issue-body{animation:none!important}.plot-enter polyline{stroke-dasharray:none;stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-inner>*,.plot-enter *,.issue[open] .issue-body{animation:none!important}.plot-enter polyline[pathLength]{stroke-dasharray:none;stroke-dashoffset:0}}
 
 /* Leitura e navegação em telas estreitas */
 @media(max-width:900px){
@@ -340,8 +334,8 @@ body{transition:background-color .35s,color .35s}
   .panel{padding:.8rem}
   .segments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
   .segments button{min-height:44px;padding:.35rem .25rem;line-height:1.15;font-size:.8rem}
-  .plot-control select,.chart-selection select,.library-top select,.filter-row select,.detail-main select{min-height:44px;max-width:100%;font-size:1rem}
-  .chart-selection,.value-strip{overflow-wrap:anywhere}
+  .plot-control select,.library-top select,.filter-row select,.detail-main select{min-height:44px;max-width:100%;font-size:1rem}
+  .value-strip{overflow-wrap:anywhere}
   .plot-tip{max-width:calc(100% - 8px);white-space:normal}
   .metrics article{flex-wrap:wrap;gap:.25rem .65rem}
   .metrics strong{font-size:clamp(1.05rem,5vw,1.2rem)}
@@ -386,4 +380,71 @@ body{transition:background-color .35s,color .35s}
   .tracked-issue summary .issue-badges{grid-column:1;grid-row:2}
   .tracked-issue summary .pill{grid-row:auto}
   .tracked-issue .actions a{display:flex;align-items:center;min-height:44px}
+}
+
+/* Leitura para moradores */
+.mobile-menu-toggle{display:none}
+#panel-filter-box{margin:0 0 .65rem}
+#panel-filter-box .panel-filters{margin:.4rem 0 .75rem}
+.tracked-issue .issue-body .table-toggle>summary{display:list-item;list-style:revert;padding:.4rem 0;color:var(--link);font-weight:650;min-height:auto}
+.tracked-issue .issue-body .table-toggle>summary::after{content:none}
+.plain-glossary{margin:.4rem 0}
+.plain-glossary dt{font-weight:750;margin:.8rem 0 .12rem}
+.plain-glossary dd{margin:0;color:var(--muted)}
+.share-panel{scroll-margin-top:100px}
+
+/* Resumo e visão mês a mês */
+#inicio .hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:.7rem clamp(1.5rem,5vw,4rem)}
+.home-period{margin:.4rem 0 0;color:var(--muted);font-weight:600}
+.home-totals{grid-area:span 2 / 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem;margin:0;padding:.25rem 1rem;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius)}
+.home-totals div{padding:.65rem 0;min-width:0}
+.home-totals div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.home-totals dt{font-size:.88rem;color:var(--muted)}
+.home-totals dd{margin:.15rem 0 0;font-size:clamp(1.08rem,2vw,1.48rem);line-height:1.2;font-variant-numeric:tabular-nums;font-weight:750;letter-spacing:-.015em}
+.home-totals div:nth-child(3) dd{color:var(--green)}
+.home-quick-links .button{padding-inline:.75rem}
+#inicio .home-method{grid-column:1/-1;max-width:65ch;margin:.15rem 0 0}
+.home-priorities{margin:0 0 1rem}
+#monthly-panel[hidden]{display:none}
+#monthly-panel h3{margin-top:.85rem}
+#monthly-panel .segments{margin-top:.6rem}
+#monthly-panel .segments button{min-height:44px}
+.monthly-filter{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem}
+.monthly-filter label{font-weight:650}
+.monthly-filter select{max-width:100%;min-height:44px;padding:.35rem .6rem;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:1rem}
+.monthly-filter a{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:650}
+#chart .plot-reading{margin:.65rem 0 0}
+#finance-table caption{padding:.6rem .75rem;text-align:left;font-weight:650;white-space:normal}
+#finance-table [aria-current],#finance-table [aria-current]~td{background:var(--accent-soft)}
+@media(max-width:760px){
+  #inicio .hero-inner{grid-template-columns:minmax(0,1fr);padding-block:1.05rem;gap:.75rem}
+  .home-totals{grid-area:auto}
+}
+@media(max-width:520px){
+  #monthly-panel{padding:.75rem}
+  .monthly-filter{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.55rem}
+  .monthly-filter a{grid-column:1/-1;justify-self:start}
+  #monthly-panel .segments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;margin-top:.25rem}
+  #monthly-panel .segments button{padding:.25rem;line-height:1.15;border-radius:10px}
+  #chart .plot-reading{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem .65rem;padding:.55rem .6rem}
+  #chart .plot-reading strong{grid-column:1/-1}
+  #chart .plot-reading b{display:block}
+  #finance-table th,#finance-table td{padding:.52rem .44rem}
+}
+@media(max-width:900px){
+  .has-mobile-menu .brand{min-width:0}
+  .has-mobile-menu .mobile-menu-toggle{display:inline-flex;align-items:center;justify-content:center;order:1;min-height:44px;border:1px solid rgba(255,255,255,.42);border-radius:8px;background:transparent;color:#fff;padding:0 .65rem;font:inherit;font-size:.86rem;font-weight:650}
+  .has-mobile-menu .theme-toggle{order:2}
+  .has-mobile-menu nav{order:3;grid-template-columns:repeat(2,minmax(0,1fr));padding:.25rem 0 .35rem}
+  .has-mobile-menu .mobile-menu-toggle[aria-expanded=false]~nav{display:none}
+  .has-mobile-menu nav a{justify-items:start;text-align:left;padding:.5rem .55rem;font-size:.88rem}
+}
+@media(max-width:620px){
+  .has-mobile-menu .theme-toggle{min-height:44px}
+  .priority-list span,.home-method{font-size:.94rem}
+  .panel-actions{display:grid;grid-template-columns:1fr 1fr}
+  .panel-actions .button{width:auto;padding:.5rem .35rem;line-height:1.25}
+  .tracked-issue .issue-body .table-toggle>summary{min-height:44px;padding-block:.65rem}
+  .share-panel{scroll-margin-top:12px}
+  .detail-hero{padding-block:1.2rem}
 }

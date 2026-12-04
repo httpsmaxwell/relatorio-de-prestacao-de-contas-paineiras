@@ -15,37 +15,71 @@ const months = [
   name, slug, revenue, expense, balance, reserve, pages, gaps, note, result: revenue-expense,
   report: 'relatorios/' + String(index+1).padStart(2,'0') + '-' + slug + '-2026.pdf'
 }));
-const report = 'relatorios/Relatorio-final-janeiro-a-setembro-2026.pdf';
 const plotNumbers = new Intl.NumberFormat("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
 const chartOptions = {
-  fluxos:{title:'Quanto entrou e quanto saiu por mês',kind:'columns',series:[['Receitas','revenue','var(--s1)'],['Despesas','expense','var(--s2)']], min:0,max:18000000,step:6000000, note:'As receitas se mantiveram próximas entre os meses. Junho teve a maior despesa, R$ 156.714,24.'},
-  resultado:{title:'Resultado de cada mês',kind:'columns',series:[['Resultado','result','var(--s1)']], min:-1400000,max:3500000,step:1000000, note:'Fevereiro e junho fecharam com déficit. Março teve o maior superávit, R$ 31.319,62.'},
-  saldos:{title:'Evolução do saldo e da reserva',kind:'line',series:[['Saldo consolidado','balance','var(--s1)'],['Reserva bruta','reserve','var(--s2)']], min:0,max:24000000,step:8000000, note:'A reserva bruta cresceu em setembro após o aporte de R$ 48.443,00 da conta corrente.'}
+  fluxos:{title:'Quanto entrou e quanto saiu por mês',kind:'columns',series:[['Entradas','revenue','var(--s1)'],['Gastos','expense','var(--s2)']], min:0,max:18000000, note:'Em cada par de barras, as entradas ficam à esquerda. Junho foi o mês com mais gastos, R$ 156.714,24.'},
+  resultado:{title:'Resultado de cada mês',kind:'columns',series:[['Resultado','result','var(--s1)']], min:-1400000,max:3500000, note:'Os gastos superaram as entradas em fevereiro e junho. Março teve o maior resultado positivo, R$ 31.319,62.'},
+  saldos:{title:'Quanto havia nas contas e no fundo de reserva',kind:'line',series:[['Saldo total','balance','var(--s1)'],['Fundo de reserva (bruto)','reserve','var(--s2)','6 4']], min:0,max:24000000, note:'A linha tracejada mostra o fundo de reserva, que faz parte do saldo total. Em setembro, R$ 48.443,00 foram transferidos da conta corrente para a reserva.'}
 };
 const get = id => document.getElementById(id);
+const year = 2026;
 let currentChart = 'fluxos';
+let selectedMonth = months.length - 1;
 const chartMonth = get('chart-month');
-chartMonth.innerHTML=months.map((m,i)=>'<option value="'+i+'">'+m.name+'</option>').join('');
-chartMonth.value='8';
-chartMonth.addEventListener('change',()=>drawChart(true));
-function drawChart(reveal=false) {
+const selection = get('month');
+const monthOptions = months.map((month, index) =>
+  '<option value="' + index + '">' + month.name + ' de ' + year + '</option>'
+).join('');
+chartMonth.innerHTML = monthOptions;
+selection.innerHTML = monthOptions;
+
+const totals = months.reduce((sum, month) => ({
+  revenue: sum.revenue + month.revenue,
+  expense: sum.expense + month.expense,
+  result: sum.result + month.result
+}), {revenue: 0, expense: 0, result: 0});
+for (const [key, value] of Object.entries({...totals, balance: months.at(-1).balance})) {
+  get('summary-' + key).textContent = format(value);
+}
+
+function selectMonth(index, reveal = true) {
+  selectedMonth = index;
+  const month = months[index];
+  chartMonth.value = selection.value = String(index);
+  get('selected-report').href = month.report;
+  get('selected-report').textContent = 'Ver relatório de ' + month.name.toLocaleLowerCase('pt-BR');
+  showMonth();
+  drawChart(reveal);
+}
+
+function drawChart(reveal = false) {
   const {title,kind,series,min,max,note} = chartOptions[currentChart];
-  const chosen=Number(chartMonth.value);
-  drawLabeledChart(get('chart'),{
-    labels:months.map(m=>m.name.slice(0,3)),
-    datasets:series.map(([name,key,color])=>({name,color,values:months.map(m=>m[key])})),
+  get('finance-chart-title').textContent = title;
+  get('chart-note').textContent = note;
+  drawLabeledChart(get('chart'), {
+    labels: months.map(month => month.name.slice(0,3)),
+    datasets: series.map(([name, key, color, dash]) => ({name, color, dash, values: months.map(month => month[key])})),
     kind, columnSpacing:136, columnWidth:38,
     minimum:min, maximum:max,
-    formatter:value=>plotNumbers.format(value/100),
-    detailFormatter:format,
-    detailLabels:months.map(m=>m.name),
-    axisFormatter:value=>Math.round(value/100000).toLocaleString('pt-BR')+' mil',
-    selected:chosen, reveal, showSelection:true,
-    onSelect:index=>{chartMonth.value=String(index);drawChart();}
+    formatter: value => plotNumbers.format(value / 100),
+    detailFormatter: format,
+    detailLabels: months.map(month => month.name + ' de ' + year),
+    axisFormatter: value => value === 0 ? '0' : Math.round(value / 100000).toLocaleString('pt-BR') + ' mil',
+    selected: selectedMonth, reveal, showSelection: true, readingFirst: true,
+    onSelect: index => selectMonth(index, false)
   });
-  get('finance-chart-title').textContent=title;
-  get('chart-legend').innerHTML=series.map(([label,,color])=>'<span style="--swatch:'+color+'">'+label+'</span>').join('')+(currentChart==='resultado'?'<span style="--swatch:var(--negative)">Déficit</span>':'');
-  get('chart-note').textContent=note;
+  showFinanceTable(title, series);
+}
+
+function showFinanceTable(title, series) {
+  const columns = series.map(([label]) => '<th scope="col">' + label + '</th>').join('');
+  const rows = months.map((month, index) => {
+    const values = series.map(([, key]) => '<td>' + format(month[key]) + '</td>').join('');
+    const current = index === selectedMonth ? ' aria-current="true"' : '';
+    return '<tr><th scope="row"' + current + '>' + month.name + '</th>' + values + '</tr>';
+  }).join('');
+  get('finance-table').innerHTML = '<table><caption>' + title + ' · ' + year +
+    ' · em reais</caption><thead><tr><th scope="col">Mês</th>' + columns + '</tr></thead><tbody>' + rows + '</tbody></table>';
 }
 function buttons(id,attr,action) {
   const region = get(id);
@@ -57,16 +91,15 @@ function buttons(id,attr,action) {
   });
 }
 const originalUrls = new Map();
-const selection = get('month');
 function showMonth() {
-  const m = months[Number(selection.value)];
+  const m = months[selectedMonth];
   const original=originalUrls.get(m.slug);
   get('month-detail').className='month-detail';
-  get('month-detail').innerHTML='<h3>'+m.name+' de 2026</h3><p>'+m.note+'</p><p>Resultado de <strong>'+format(m.result)+'</strong> · '+m.pages+' páginas digitais · '+m.gaps+' posições ausentes na numeração.</p><div class="actions"><a class="button dark" href="'+m.report+'">Abrir relatório mensal</a>'+(original?'<a class="button dark" href="'+original+'" target="_blank" rel="noopener">Abrir original local</a>':'')+'</div>';
+  get('month-detail').innerHTML='<h3>'+m.name+' de '+year+'</h3><p>'+m.note+'</p><p>Entradas <strong>'+format(m.revenue)+'</strong> · Gastos <strong>'+format(m.expense)+'</strong> · Resultado <strong>'+format(m.result)+'</strong></p><p>'+m.pages+' páginas digitais · '+m.gaps+' saltos na numeração das folhas.</p><div class="actions"><a class="button dark" href="'+m.report+'">Abrir relatório mensal</a>'+(original?'<a class="button dark" href="'+original+'" target="_blank" rel="noopener">Abrir original local</a>':'')+'</div>';
 }
-selection.innerHTML=months.map((m,i)=>'<option value="'+i+'">'+m.name+'</option>').join('');
-selection.value='8';
-selection.addEventListener('change',showMonth);
+for (const select of [chartMonth, selection]) {
+  select.addEventListener('change', () => selectMonth(Number(select.value)));
+}
 get('choose-files').addEventListener('click',()=>get('originals').click());
 get('originals').addEventListener('change',event=>{
   const files=[...event.target.files];
@@ -81,8 +114,7 @@ get('originals').addEventListener('change',event=>{
   get('file-status').textContent=originalUrls.size ? originalUrls.size+' de 9 originais disponíveis nesta sessão.' : 'Nenhum PDF mensal reconhecido. Use nomes como JANEIRO 2026.pdf.';
   showMonth();
 });
-get('finance-table').innerHTML='<table><thead><tr>'+['Mês','Receitas','Despesas','Resultado','Saldo consolidado','Reserva bruta'].map(label=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody>'+months.map(m=>'<tr><th scope="row">'+m.name+'</th>'+['revenue','expense','result','balance','reserve'].map(key=>'<td>'+format(m[key])+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
 buttons('chart-tabs','chart',chart=>{currentChart=chart;drawChart(true);});
 
-showMonth();
-drawChart(true);
+get('monthly-panel').hidden = false;
+selectMonth(selectedMonth);

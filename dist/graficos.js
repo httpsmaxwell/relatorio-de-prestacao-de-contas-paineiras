@@ -12,12 +12,17 @@ function drawLabeledChart(target, options) {
     host = document.createElement('div');
     host.className = 'plot-scroll';
     host.tabIndex = 0;
+    host.setAttribute('role', 'group');
     host.setAttribute('aria-label', 'Gráfico interativo. Toque ou use as setas para consultar os valores.');
     const reading = document.createElement('div');
     reading.className = 'plot-reading';
     reading.setAttribute('role', 'status');
     reading.hidden = true;
-    target.replaceChildren(host, reading);
+    if (options.readingFirst) {
+      target.replaceChildren(reading, host);
+    } else {
+      target.replaceChildren(host, reading);
+    }
   }
   if (target._chartOptions && options.selected === null) target._chartReading = null;
   target._chartOptions = options;
@@ -91,7 +96,8 @@ function paintChart(target, host) {
         return '<circle cx="' + cx + '" cy="' + cy + '" r="' + (index === selected ? 5 : 3.4) + '" fill="' + item.color +
           '" stroke="var(--paper)" stroke-width="1.5"/>' + labelMarker(value, cx, cy + (above ? -11 : 19), index);
       }).join('');
-      return '<polyline pathLength="1" points="' + path + '" fill="none" stroke="' + item.color + '" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>' + points;
+      const pattern = item.dash ? ' stroke-dasharray="' + item.dash + '"' : ' pathLength="1"';
+      return '<polyline' + pattern + ' points="' + path + '" fill="none" stroke="' + item.color + '" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>' + points;
     }
     return item.values.map((value, index) => {
       const cx = x(index) + (s - (datasets.length - 1) / 2) * barGap;
@@ -141,7 +147,8 @@ function paintChart(target, host) {
   }
   function showReading(index) {
     reading.hidden = false;
-    reading.innerHTML = readingMarkup(index);
+    const markup = readingMarkup(index);
+    if (reading.innerHTML !== markup) reading.innerHTML = markup;
   }
   if (target._chartReading != null) {
     target._chartReading = selected ?? target._chartReading;

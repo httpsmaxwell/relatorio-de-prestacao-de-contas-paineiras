@@ -12,6 +12,27 @@
   apply(read()==='dark'?'dark':'light');
   document.addEventListener('DOMContentLoaded',function(){
     var bar=document.querySelector('.top-inner');if(!bar)return;
+    var nav=bar.querySelector('nav');
+    if(nav){
+      var menu=document.createElement('button');
+      menu.type='button';
+      menu.className='mobile-menu-toggle';
+      menu.textContent='Menu';
+      nav.id='menu-principal';
+      menu.setAttribute('aria-controls',nav.id);
+      menu.setAttribute('aria-expanded','false');
+      bar.classList.add('has-mobile-menu');
+      bar.insertBefore(menu,nav);
+      function setMenu(open){menu.setAttribute('aria-expanded',String(open))}
+      menu.addEventListener('click',function(){setMenu(menu.getAttribute('aria-expanded')!=='true')});
+      nav.addEventListener('click',function(event){if(event.target.closest('a'))setMenu(false)});
+      bar.addEventListener('keydown',function(event){
+        if(event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'&&menu.offsetWidth){
+          setMenu(false);
+          menu.focus();
+        }
+      });
+    }
     var b=document.createElement('button');b.type='button';b.id='theme-toggle';b.className='theme-toggle';
     b.innerHTML='<svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="t-label"></span>';
     bar.appendChild(b);

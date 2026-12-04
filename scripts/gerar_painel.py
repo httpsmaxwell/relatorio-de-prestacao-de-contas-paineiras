@@ -15,10 +15,11 @@ DIST = Path(__file__).resolve().parents[1] / "dist"
 SITE = "https://prestacao-de-contas-paineiras.netlify.app"
 REGISTRY = DIST / "relatorios/registro-pendencias-2026.md"
 PRIORITY = {
-    "F01": "Ata, cálculo dos 7,02% e primeiro boleto com a nova cota.",
-    "F02": "Razão mensal e competências do aporte de setembro.",
-    "C02": "Escalas, medição por posto e quitação do PIX residual.",
+    "F01": "Como a redução foi calculada e em qual mês começa?",
+    "F02": "Quais meses estão na transferência feita em setembro?",
+    "C02": "Quem trabalhou em cada dia de junho e como os valores foram calculados?",
 }
+PRIORITY_TITLES = {"F01": "Taxa do condomínio", "C02": "Portaria e limpeza"}
 # Chamadas curtas para os cartões. A evidência, o status e o pedido vêm do registro.
 CARD_INFO = {
     "F01": ("financas", "R$ 15,01 de redução divulgada", "Assembleia de 23/09 e livro de setembro, pp. 13 e 37–38", "revisao.html#cota"),
@@ -47,6 +48,7 @@ THEMES = {
     "historico": "Patrimônio e outros",
 }
 STATUS = {"em aberto": "aberta", "parcial": "parcial", "conciliado": "conciliada"}
+STATUS_LABEL = {"em aberto": "Falta resposta", "parcial": "Parte esclarecida", "conciliado": "Esclarecido"}
 
 
 @dataclass
@@ -89,11 +91,13 @@ def card(item):
     priority = item.priority.replace("é", "e")
     status = STATUS[item.status]
     return f"""<details class="issue tracked-issue" id="{item.anchor}" data-theme-filter="{item.theme}" data-status="{status}" data-priority="{priority}">
-<summary><span class="issue-heading"><span class="issue-code">{item.code} · {THEMES[item.theme]}</span><strong>{escape(item.title)}</strong><span class="amount">{escape(item.amount)}</span></span><span class="issue-badges"><span class="pill {status}">{item.status.capitalize()}</span>{badge}</span></summary>
+<summary><span class="issue-heading"><span class="issue-code">{item.code} · {THEMES[item.theme]}</span><strong>{escape(item.title)}</strong><span class="amount">{escape(item.amount)}</span></span><span class="issue-badges"><span class="pill {status}">{STATUS_LABEL[item.status]}</span>{badge}</span></summary>
 <div class="issue-body">
-<p><strong>O que foi conferido.</strong> {escape(item.fact)}</p>
 <p><strong>O que pedir ou fazer.</strong> {escape(item.request)}</p>
+<details class="table-toggle"><summary>Ver os detalhes da conferência</summary>
+<p>{escape(item.fact)}</p>
 <p class="source-note"><strong>Fonte.</strong> {escape(item.source)}. <a href="{escape(item.reference)}">Ver contexto e referências</a>.</p>
+</details>
 <div class="actions"><a href="#{item.anchor}">Link deste item</a><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
 </div></details>"""
 
@@ -102,15 +106,15 @@ def generate_html(items):
     index = DIST / "index.html"
     contents = index.read_text(encoding="utf-8")
     priorities = "<ol class=\"priority-list\">" + "".join(
-        f'<li><a href="#{items[code].anchor}">{escape(items[code].title)}</a><span>{escape(action)}</span></li>'
+        f'<li><a href="#{items[code].anchor}">{escape(PRIORITY_TITLES.get(code, items[code].title))}</a><span>{escape(action)}</span></li>'
         for code, action in PRIORITY.items()
     ) + "</ol>"
     ordered = sorted(items.values(), key=lambda item: (item.status == "conciliado", item.priority != "alta", item.code))
     whatsapp = """Oi, comissão! Atualizamos a conferência das contas de janeiro a setembro de 2026.
 
 • Nova cota: os valores divulgados caem R$ 15,01 (3,79% na integral e 4,04% na pontual). Pedir a ata, o cálculo dos 7,02% anunciados e o primeiro boleto atualizado.
-• Fundo de reserva: previsão de R$ 59.123,97 em nove meses e aporte localizado de R$ 48.443,00. Pedir o razão e os meses incluídos no aporte.
-• Portaria e limpeza: pedir as medições de junho, a quitação do PIX de R$ 11.681,29 e a correção da nota de limpeza que menciona outro condomínio.
+• Fundo de reserva: previsão de R$ 59.123,97 em nove meses e transferência localizada de R$ 48.443,00. Pedir o registro mês a mês e quais meses entraram nessa transferência.
+• Portaria e limpeza: pedir a lista de dias e postos atendidos em junho, a confirmação de quitação do PIX de R$ 11.681,29 e a correção da nota que menciona outro condomínio.
 • Água: pedir faturas de 2026, leituras e o histórico do responsável pelo pagamento. O orçamento previa R$ 85.500,00 em nove meses.
 • Já esclarecido: os R$ 70,84 do seguro foram discriminados como encargos. As duas duplicidades de energia, de R$ 1.501,64 no total, foram compensadas.
 
