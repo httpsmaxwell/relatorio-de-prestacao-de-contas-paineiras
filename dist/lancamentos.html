@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Busca de lançamentos selecionados nas contas do Vista das Paineiras.">
+  <title>Lançamentos selecionados | Vista das Paineiras</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=auditoria-2026">
+  <script src="theme.js?v=leitura-moradores"></script>
+  <script src="dados-lancamentos.js" defer></script>
+  <script src="lancamentos.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#principal">Ir para o conteúdo</a>
+  <header class="top"><div class="shell top-inner">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">VP</span><span>Vista das Paineiras<small>Comissão de moradores</small></span></a>
+    <nav aria-label="Navegação principal">
+      <a href="index.html">Início</a><a href="index.html#financeiro">Mês a mês</a><a href="consumo.html">Consumo</a><a href="contratos.html">Contratos</a><a href="communy.html">App e PDFs</a><a href="index.html#documentos">Relatórios</a>
+    </nav>
+  </div></header>
+  <main id="principal" class="entries">
+    <div class="detail-hero"><div class="shell">
+      <h1>Buscar lançamentos</h1>
+      <p>Consulte pagamentos selecionados de portaria, limpeza, água, esgoto e energia, de janeiro a setembro de 2026.</p>
+    </div></div>
+    <div class="shell detail-main">
+      <noscript><p>Ative o JavaScript para buscar ou consulte as tabelas de <a href="consumo.html">consumo</a> e <a href="contratos.html">contratos</a>.</p></noscript>
+      <section id="entry-panel" class="panel" aria-label="Pesquisa dos lançamentos" hidden>
+        <div class="entry-filters">
+          <div><label for="entry-query">Buscar por serviço, fornecedor ou referência</label>
+            <input id="entry-query" type="search" placeholder="Exemplo: portaria">
+          </div>
+          <div><label for="entry-month">Mês do registro</label><select id="entry-month"><option value="">Todos os meses</option></select></div>
+          <div><label for="entry-category">Categoria</label><select id="entry-category"><option value="">Todas as categorias</option></select></div>
+        </div>
+        <div class="entry-controls">
+          <p id="entry-status" role="status"></p>
+          <button type="button" id="entry-export" class="button secondary">Baixar resultados em CSV</button>
+        </div>
+        <div id="entry-table" class="table-wrap entry-table" role="region" aria-label="Resultados da pesquisa" tabindex="0">
+          <table>
+            <caption>Lançamentos selecionados e referências</caption>
+            <thead><tr><th scope="col">Lançamento e fonte</th><th scope="col">Mês</th><th scope="col">Valor registrado</th></tr></thead>
+            <tbody id="entry-rows"></tbody>
+          </table>
+        </div>
+        <p>Os registros têm bases diferentes, como valor pago ou total de uma rubrica. Consulte a descrição e a fonte de cada linha.</p>
+      </section>
+      <section class="panel entry-downloads" aria-labelledby="entry-download-title">
+        <h2 id="entry-download-title">Relatórios para baixar</h2>
+        <ul>
+          <li><a href="relatorios/Relatorio-final-janeiro-a-setembro-2026.pdf" download>Relatório final (PDF)</a></li>
+          <li><a href="relatorios/Conferencia-Communy-janeiro-a-setembro-2026.pdf" download>Conferência do Communy (PDF)</a></li>
+          <li><a href="relatorios/painel-pendencias-2026.pdf" download>Pendências da comissão (PDF)</a></li>
+          <li><a href="relatorios/auditoria-balancetes-2026.csv" download>Saldos e totais por mês (CSV)</a></li>
+          <li><a href="relatorios/auditoria-rubricas-2026.csv" download>Categorias de despesas por mês (CSV)</a></li>
+          <li><a href="index.html#documentos">Relatórios individuais por mês</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

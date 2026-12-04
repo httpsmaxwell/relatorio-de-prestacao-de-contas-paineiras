@@ -3,16 +3,16 @@
 // Quantities from the consumption lines of each invoice, before generation credits.
 // Pairs contain kWh and the digital page in the book for that billing month.
 const energyUnits = [
-  {id:'t1', name:'Torre 1', short:'Torre 1', uc:'2565242-7'},
-  {id:'t2', name:'Torre 2', short:'Torre 2', uc:'2565244-3'},
-  {id:'t3', name:'Torre 3', short:'Torre 3', uc:'2565246-0'},
-  {id:'t4', name:'Torre 4', short:'Torre 4', uc:'2565271-0'},
-  {id:'t5', name:'Torre 5', short:'Torre 5', uc:'2565273-7'},
-  {id:'t6', name:'Torre 6', short:'Torre 6', uc:'2565275-3'},
-  {id:'lazer', name:'Área de lazer', short:'Lazer', uc:'2565226-5'},
-  {id:'guarita', name:'Guarita e apoio', short:'Guarita', uc:'2565235-4'},
-  {id:'castelo', name:'Castelo d’água', short:'Castelo', uc:'2565228-1'},
-  {id:'via', name:'Iluminação interna', short:'Via interna', uc:'2370205-2'}
+  {id:'t1', name:'Torre 1', short:'Torre 1'},
+  {id:'t2', name:'Torre 2', short:'Torre 2'},
+  {id:'t3', name:'Torre 3', short:'Torre 3'},
+  {id:'t4', name:'Torre 4', short:'Torre 4'},
+  {id:'t5', name:'Torre 5', short:'Torre 5'},
+  {id:'t6', name:'Torre 6', short:'Torre 6'},
+  {id:'lazer', name:'Área de lazer', short:'Lazer'},
+  {id:'guarita', name:'Guarita e apoio', short:'Guarita'},
+  {id:'castelo', name:'Castelo d’água', short:'Castelo'},
+  {id:'via', name:'Iluminação interna', short:'Via interna'}
 ];
 const energyBills = [
   {label:'Dez/25', period:'Dezembro de 2025', book:'Janeiro', entries:[[315,46],[246,56],[191,54],[923,58],[473,60],[481,62],[1954,38],[1613,52],[1675,50],[672,48]]},
@@ -66,7 +66,7 @@ function initEnergyExplorer(){
       detailFormatter:value=>fmt(value)+' kWh',
       formatter:fmt,axisFormatter:v=>fmt(Math.round(v)),kind:'line',selected:null
     });
-    el('energy-unit-label').textContent=item.name+' · Unidade consumidora '+item.uc;
+    el('energy-unit-label').textContent=item.name;
     el('kwh-table').innerHTML=rowsTable(['Mês faturado','kWh','Onde conferir'],energyBills.map((bill,i)=>[
       bill.period,fmt(values[i]),source(bill,bill.entries[index])
     ]));

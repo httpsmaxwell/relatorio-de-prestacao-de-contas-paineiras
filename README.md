@@ -8,7 +8,13 @@ As prestações de contas originais ficam na pasta Condominio. No portal, em Doc
 
 O cabeçalho noindex desencoraja indexação em buscadores. Um site estático publicado com acesso público permite que qualquer pessoa que tenha o endereço acesse seu conteúdo. Para circulação restrita, use hospedagem com controle de acesso.
 
-O portal tem cinco páginas ligadas pelo menu. Financeiro apresenta os valores do período e o comparativo de cada mês. Consumo detalha os desembolsos e a leitura em kWh das seis torres e quatro áreas comuns. Contratos mostra o peso da rubrica e a seleção de pagamentos de portaria e limpeza. Lacunas e método explica o uso da IA, as limitações das cópias e os documentos a pedir à administração. Communy apresenta a comparação mensal entre as telas de balancetes e os demonstrativos dos PDFs.
+O início apresenta os valores do período e a consulta mês a mês. Consumo detalha desembolsos e kWh. Contratos detalha pagamentos selecionados. Communy compara balancetes e demonstrativos dos PDFs. O portal também reúne a revisão documental, a explicação do método e a busca de lançamentos selecionados, com exportação dos resultados em CSV.
+
+## Validar a publicação
+
+Execute `python scripts/validar_producao.py` com Python 3.11 ou superior e Node.js disponíveis. O site é estático e o comando confere o conteúdo de `dist/`, a sintaxe dos scripts, as referências locais e a configuração de cabeçalhos para Netlify e publicação manual.
+
+Após modificar as tabelas públicas de consumo ou os pagamentos selecionados em `dist/valores.js`, execute `python scripts/gerar_lancamentos.py` para atualizar a busca. O índice agrega apenas as tabelas selecionadas. Preserve as referências das fontes e revise os arquivos da publicação antes de incluir novos registros.
 
 ## Atualizar o painel da comissão
 

@@ -103,7 +103,7 @@ function paintChart(target, host) {
       const cx = x(index) + (s - (datasets.length - 1) / 2) * barGap;
       const cy = y(value), fill = value < 0 ? 'var(--negative)' : item.color;
       const stagger = multi && s === 1 && Math.abs(cy - y(datasets[0].values[index])) < 16 ? 16 : 0;
-      const dim = selected !== null && index !== selected && compact ? ' opacity=".55"' : '';
+      const dim = selected !== null && index !== selected && compact && !showSelection ? ' opacity=".55"' : '';
       return '<rect x="' + (cx - barWidth / 2) + '" y="' + Math.min(cy, baseline) + '" width="' + barWidth +
         '" height="' + Math.max(1, Math.abs(cy - baseline)) + '" rx="3" fill="' + fill + '"' + dim + '/>' +
         labelMarker(value, cx, cy + (value < 0 ? 16 : -8) - stagger, index);
