@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Prestações de contas e revisão documental do Vista das Paineiras, janeiro a setembro de 2026.">
+<title>Vista das Paineiras | Prestação de contas</title>
+<link rel="stylesheet" href="styles.css"><script src="graficos.js" defer></script>
+<script src="app.js" defer></script><script src="valores.js" defer></script>
+</head>
+<body data-page="inicio">
+<a class="skip" href="#principal">Ir para o conteúdo</a>
+<header class="top"><div class="shell top-inner">
+<a class="brand" href="#inicio"><span class="mark" aria-hidden="true">VP</span><span>Vista das Paineiras<small>Comissão de moradores</small></span></a>
+<nav aria-label="Navegação principal"><a href="#financeiro">Financeiro</a><a href="consumo.html">Consumo</a><a href="contratos.html">Contratos</a><a href="communy.html">Communy</a><a href="#pendencias">Pendências</a><a href="#documentos">Documentos</a><a href="lacunas.html">Lacunas e método</a></nav>
+</div></header>
+<main id="principal">
+<section class="hero compact" id="inicio"><div class="shell hero-inner">
+<div><p class="eyebrow">JANEIRO A SETEMBRO DE 2026</p><h1>Prestação de contas</h1><p class="intro">Acompanhe as finanças do condomínio em gráficos e tabelas, com os valores das prestações de contas e a conferência dos balancetes do Communy.</p>
+<div class="actions"><a class="button primary" href="relatorios/Relatorio-final-janeiro-a-setembro-2026.pdf">Abrir relatório final</a><a class="button secondary" href="#pendencias">Ver o que cobrar</a></div></div>
+<aside class="hero-note"><h2>Como os dados foram analisados</h2><p>A avaliação foi feita por IA e pode conter erros. Os dados vêm exclusivamente do que a administração disponibilizou aos moradores no Communy de janeiro a setembro de 2026. Foram examinadas 2.252 páginas dos PDFs de prestação de contas e 113 capturas dos balancetes.</p><p>Há 552 lacunas na numeração original. Algumas folhas podem ter sido retiradas para proteger informações pessoais, como dados identificáveis de inadimplência. Antes de questionar a administração, confira o balancete no app e as páginas indicadas do PDF original.</p><a href="lacunas.html">Ver a metodologia e o que falta</a></aside>
+</div></section>
+<div class="shell content">
+<section id="financeiro"><div class="section-head"><div><p class="eyebrow">VISÃO FINANCEIRA</p><h2>O período em números</h2></div><p>Valores dos demonstrativos mensais dos PDFs. Para comparar com o aplicativo, consulte a <a href="communy.html#comparacao">conferência do Communy</a>.</p></div>
+<div class="metrics">
+<article><p>Receitas</p><strong>R$ 1.319.126,21</strong></article><article><p>Despesas</p><strong>R$ 1.207.264,73</strong></article><article><p>Resultado acumulado</p><strong>R$ 111.861,48</strong></article><article><p>Saldo consolidado em 30/09</p><strong>R$ 218.277,27</strong></article>
+</div>
+<div class="panel chart-panel"><div class="chart-heading"><div><h3 id="finance-chart-title">Quanto entrou e quanto saiu por mês</h3><p id="chart-description">Valores dos demonstrativos mensais em reais.</p></div><div id="chart-tabs" class="segments" role="group" aria-label="Indicador do gráfico"><button type="button" data-chart="fluxos" aria-pressed="true">Receitas e despesas</button><button type="button" data-chart="resultado" aria-pressed="false">Resultado</button><button type="button" data-chart="saldos" aria-pressed="false">Saldos</button></div></div>
+<div id="chart-legend" class="legend finance-legend"></div><div class="chart-selection"><label for="chart-month">Mês <select id="chart-month"></select></label> <span id="chart-values" aria-live="polite"></span></div><div id="chart"></div><p class="plot-unit finance-scroll-hint">Deslize para ver os demais meses ou selecione um mês acima.</p><div id="chart-note" class="chart-note"></div>
+<details class="table-toggle"><summary>Ver tabela com os valores exatos</summary><div id="finance-table" class="table-wrap"></div></details>
+</div><div class="insight"><div><h3>De que é feito o saldo?</h3><p>R$ 110.996,44 em conta corrente, R$ 105.280,83 na reserva bruta e R$ 2.000,00 em capital cooperativo. A reserva líquida estimada para saque era de R$ 103.905,04.</p></div><a href="relatorios/Relatorio-final-janeiro-a-setembro-2026.pdf#page=3">Ver a composição no relatório</a></div>
+</section>
+<div class="topic-links"><a href="consumo.html">Consumo<b id="details-consumo"></b><span>Energia, gás, telefonia, água e esgoto</span></a><a href="contratos.html">Contratos<b id="details-contratos"></b><span>Participação nas despesas, notas e prestadores</span></a></div><section id="pendencias"><div class="section-head"><div><p class="eyebrow">ACOMPANHAMENTO</p><h2>O que cobrar da administração</h2></div><p>Abra cada item para ver a evidência,<br>a hipótese em análise e os documentos a pedir.</p></div>
+<div id="issue-filters" class="segments" role="group" aria-label="Filtrar ocorrências"><button type="button" data-filter="todas" aria-pressed="true">Todas</button><button type="button" data-filter="alta" aria-pressed="false">Prioridade alta</button><button type="button" data-filter="aberta" aria-pressed="false">Outras pendências</button><button type="button" data-filter="resolvida" aria-pressed="false">Resolvidas</button></div>
+<p class="issue-count" id="issue-count" aria-live="polite"></p><div id="issue-list" class="issue-list"></div><p><a href="lacunas.html">Consultar também as informações e os documentos faltantes</a></p>
+</section>
+<section id="documentos"><div class="section-head"><div><p class="eyebrow">BIBLIOTECA</p><h2>Relatórios e prestações de contas</h2></div><p>Selecione um mês para ver o resultado, a cobertura documental e o relatório mensal.</p></div>
+<div class="report-banner"><div><h3>Relatório final de revisão</h3><p>17 páginas com o parecer consolidado e a matriz de riscos. As conclusões sobre os pagamentos de energia e suas compensações foram atualizadas após os relatórios mensais.</p></div><a class="button dark" href="relatorios/Relatorio-final-janeiro-a-setembro-2026.pdf">Abrir PDF</a></div>
+<div class="report-banner"><div><h3>Conferência do Communy</h3><p>Valores do aplicativo e dos PDFs, mês a mês, com divergências, referências e pedidos de esclarecimento.</p></div><div class="actions"><a class="button dark" href="communy.html">Abrir comparação</a><a href="relatorios/Conferencia-Communy-janeiro-a-setembro-2026.pdf" download>Baixar PDF</a></div></div><div class="panel library"><div class="library-top"><a href="relatorios/00-resumo-comparativo.pdf">Abrir resumo comparativo da primeira revisão</a><label for="month">Mês <select id="month"></select></label></div><div id="month-detail" aria-live="polite"></div>
+<div class="local"><div><h3>Prestações de contas originais</h3><p>Selecione os PDFs que você já tem no computador para abrir os originais aqui. Os PDFs originais estão na área de documentos do Communy. Ao selecionar cópias locais, a leitura ocorre no navegador, sem envio de arquivos.</p></div><div><button class="button dark" id="choose-files" type="button">Selecionar arquivos</button><input id="originals" type="file" multiple hidden><p id="file-status" aria-live="polite"></p></div></div></div>
+<details class="scope panel"><summary>Cobertura dos documentos</summary><p>A triagem cobriu 2.252 páginas digitais. As cópias têm 552 posições ausentes na numeração original. Alguns cortes podem proteger dados sensíveis, inclusive de inadimplência. Para verificar a cobertura, a comissão pode pedir um índice por assunto e competência, com dados pessoais preservados. A conferência individual de notas, pagamentos e entregas teve alcance parcial. O relatório final informa a cobertura e indica as páginas originais relevantes.</p><a href="relatorios/Relatorio-final-janeiro-a-setembro-2026.pdf#page=14">Consultar o controle das páginas</a></details>
+</section>
+<noscript>Ative o JavaScript para consultar gráficos e filtros. O relatório final está disponível no link no topo.</noscript>
+</div></main>
+<footer><div class="shell footer-inner"><span>Vista das Paineiras · Comissão de moradores</span><span>Revisão de 3 de dezembro de 2026</span></div></footer>
+</body>
+</html>
