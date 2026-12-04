@@ -30,8 +30,7 @@ const selection = get('month');
 const monthOptions = months.map((month, index) =>
   '<option value="' + index + '">' + month.name + ' de ' + year + '</option>'
 ).join('');
-chartMonth.innerHTML = monthOptions;
-selection.innerHTML = monthOptions;
+for (const select of [chartMonth, selection].filter(Boolean)) select.innerHTML = monthOptions;
 
 const totals = months.reduce((sum, month) => ({
   revenue: sum.revenue + month.revenue,
@@ -39,17 +38,23 @@ const totals = months.reduce((sum, month) => ({
   result: sum.result + month.result
 }), {revenue: 0, expense: 0, result: 0});
 for (const [key, value] of Object.entries({...totals, balance: months.at(-1).balance})) {
-  get('summary-' + key).textContent = format(value);
+  const summary = get('summary-' + key);
+  if (summary) summary.textContent = format(value);
 }
 
 function selectMonth(index, reveal = true) {
   selectedMonth = index;
   const month = months[index];
-  chartMonth.value = selection.value = String(index);
-  get('selected-report').href = month.report;
-  get('selected-report').textContent = 'Ver relatório de ' + month.name.toLocaleLowerCase('pt-BR');
-  showMonth();
-  drawChart(reveal);
+  if (selection) {
+    selection.value = String(index);
+    showMonth();
+  }
+  if (chartMonth) {
+    chartMonth.value = String(index);
+    get('selected-report').href = month.report;
+    get('selected-report').textContent = 'Ver relatório de ' + month.name.toLocaleLowerCase('pt-BR');
+    drawChart(reveal);
+  }
 }
 
 function drawChart(reveal = false) {
@@ -97,11 +102,11 @@ function showMonth() {
   get('month-detail').className='month-detail';
   get('month-detail').innerHTML='<h3>'+m.name+' de '+year+'</h3><p>'+m.note+'</p><p>Entradas <strong>'+format(m.revenue)+'</strong> · Gastos <strong>'+format(m.expense)+'</strong> · Resultado <strong>'+format(m.result)+'</strong></p><p>'+m.pages+' páginas digitais · '+m.gaps+' saltos na numeração das folhas.</p><div class="actions"><a class="button dark" href="'+m.report+'">Abrir relatório mensal</a>'+(original?'<a class="button dark" href="'+original+'" target="_blank" rel="noopener">Abrir original local</a>':'')+'</div>';
 }
-for (const select of [chartMonth, selection]) {
+for (const select of [chartMonth, selection].filter(Boolean)) {
   select.addEventListener('change', () => selectMonth(Number(select.value)));
 }
-get('choose-files').addEventListener('click',()=>get('originals').click());
-get('originals').addEventListener('change',event=>{
+get('choose-files')?.addEventListener('click',()=>get('originals').click());
+get('originals')?.addEventListener('change',event=>{
   const files=[...event.target.files];
   if (!files.length) return;
   for(const file of files) {
@@ -114,7 +119,8 @@ get('originals').addEventListener('change',event=>{
   get('file-status').textContent=originalUrls.size ? originalUrls.size+' de 9 originais disponíveis nesta sessão.' : 'Nenhum PDF mensal reconhecido. Use nomes como JANEIRO 2026.pdf.';
   showMonth();
 });
-buttons('chart-tabs','chart',chart=>{currentChart=chart;drawChart(true);});
-
-get('monthly-panel').hidden = false;
+if (chartMonth) {
+  buttons('chart-tabs','chart',chart=>{currentChart=chart;drawChart(true);});
+  get('monthly-panel').hidden = false;
+}
 selectMonth(selectedMonth);

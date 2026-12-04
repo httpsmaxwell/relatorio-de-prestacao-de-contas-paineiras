@@ -577,3 +577,78 @@ body{transition:background-color .35s,color .35s}
     stroke-dashoffset: 0;
   }
 }
+.landing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: center;
+  gap: clamp(1.25rem, 5vw, 4rem);
+  padding-block: clamp(1.35rem, 5vw, 4rem);
+}
+
+.landing-intro > p:not(.eyebrow) {
+  max-width: 36rem;
+  margin: .7rem 0 1rem;
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+}
+
+.landing-balance {
+  padding: clamp(1rem, 3vw, 1.8rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.landing-balance p { margin: 0; color: var(--muted); }
+.landing-balance strong {
+  display: block;
+  margin-block: .15em .25em;
+  color: var(--green);
+  font-size: clamp(1.65rem, 4vw, 3rem);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.landing-content > section {
+  margin-block: clamp(1.4rem, 4vw, 2.5rem);
+  padding-top: 0;
+}
+.landing-topics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  padding: 0;
+  margin: .8rem 0 .4rem;
+  list-style: none;
+}
+.landing-topics a {
+  display: grid;
+  gap: .15rem;
+  height: 100%;
+  padding: .85rem 1rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-decoration: none;
+}
+.landing-topics a:is(:hover, :focus-visible) { border-color: var(--link); }
+.landing-topics a strong { color: var(--link); text-decoration: underline; text-underline-offset: .18em; }
+.landing-topics a span, .landing-sources p { color: var(--muted); }
+.landing-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-inline-end: 1rem;
+}
+.landing-content > .landing-sources { padding-top: 1rem; border-top: 1px solid var(--line); }
+.landing-sources h2 { font-size: clamp(1.25rem, 2.5vw, 1.6rem); }
+.landing-sources p { margin: .4rem 0 0; }
+.portal-inner h1 { font-size: clamp(1.85rem, 4vw, 2.75rem); }
+
+@media (max-width: 650px) {
+  .landing-grid, .landing-topics { grid-template-columns: minmax(0, 1fr); }
+  .landing-grid { gap: .8rem; }
+  .landing-intro .button { width: 100%; }
+  .landing-topics { gap: .45rem; }
+}

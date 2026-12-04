@@ -103,7 +103,7 @@ def card(item):
 
 
 def generate_html(items):
-    index = DIST / "index.html"
+    index = DIST / "pendencias.html"
     contents = index.read_text(encoding="utf-8")
     priorities = "<ol class=\"priority-list\">" + "".join(
         f'<li><a href="#{items[code].anchor}">{escape(PRIORITY_TITLES.get(code, items[code].title))}</a><span>{escape(action)}</span></li>'

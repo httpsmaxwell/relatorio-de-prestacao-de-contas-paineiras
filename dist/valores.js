@@ -84,7 +84,7 @@ if(article==='contratos') {
   vendorFilter.addEventListener('change',showVendors);
   showVendors();
 }
-if(article==='inicio'){
+if(article==='mensal'){
   document.querySelector('#details-consumo').textContent=asMoney(sum(spending.consumo));
   document.querySelector('#details-contratos').textContent=asMoney(sum(spending.contratos));
 }

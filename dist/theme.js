@@ -9,30 +9,44 @@
     var b=document.getElementById('theme-toggle');
     if(b){var d=t==='dark';b.setAttribute('aria-pressed',String(d));b.setAttribute('aria-label',d?'Mudar para o modo claro':'Mudar para o modo escuro');b.querySelector('.t-label').textContent=d?'Modo claro':'Modo escuro'}
   }
+  const page = location.pathname.split('/').pop() || 'index.html';
+  const legacyPages = {
+    '#financeiro': 'mensal.html',
+    '#pendencias': 'pendencias.html',
+    '#documentos': 'documentos.html',
+    '#revisao-integrada': 'revisao.html'
+  };
+  function moveLegacyLink() {
+    if (page !== 'index.html') return;
+    const hash = location.hash;
+    const target = hash.startsWith('#pendencia-') ? 'pendencias.html' + hash : legacyPages[hash];
+    if (target) location.replace(target);
+  }
+  moveLegacyLink();
+  window.addEventListener('hashchange', moveLegacyLink);
+
   function installBottomNavigation() {
     const shortcuts = [
       ['Início', 'index.html#inicio'],
       ['Consumo', 'consumo.html'],
-      ['Pendências', 'index.html#pendencias'],
+      ['Pendências', 'pendencias.html'],
       ['Buscar', 'lancamentos.html']
     ];
     const navigation = document.createElement('nav');
     navigation.className = 'bottom-nav';
     navigation.setAttribute('aria-label', 'Atalhos do portal');
-    const page = location.pathname.split('/').pop() || 'index.html';
     const home = page === 'index.html';
-    const links = shortcuts.map(([label, href], index) => {
+    const links = shortcuts.map(([label, href]) => {
       const link = document.createElement('a');
       link.textContent = label;
-      link.href = home && (index === 0 || index === 2) ? href.split('index.html')[1] : href;
+      link.href = href;
       navigation.append(link);
       return link;
     });
     function markCurrent() {
-      const onIssues = location.hash === '#pendencias' || location.hash.startsWith('#pendencia-');
-      const active = home ? (onIssues ? 2 : 0) : page === 'consumo.html' ? 1 : page === 'lancamentos.html' ? 3 : -1;
+      const active = home ? 0 : page === 'consumo.html' ? 1 : page === 'pendencias.html' ? 2 : page === 'lancamentos.html' ? 3 : -1;
       links.forEach((link, index) => {
-        if (index === active) link.setAttribute('aria-current', home ? 'location' : 'page');
+        if (index === active) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       });
     }
