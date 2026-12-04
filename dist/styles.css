@@ -5,6 +5,7 @@
   --btn:#0b4a3c;--btn-ink:#ffffff;--link:#0b4a3c;--accent-soft:#e3f1ec;--warn:#9a5412;
   --focus:#b35c00;--shadow:0 1px 2px rgba(13,24,20,.05),0 4px 14px rgba(13,24,20,.04);
   --radius:14px;--hdr:#0b4a3c;--hero-a:#d3e8df;--hero-b:#e9f0ec;--s1:#106451;--s2:#a45014;--s3:#4a5fc0;
+  --plot-axis-font-size:11.5px;
   font-family:system-ui,"Segoe UI",-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;
   -webkit-text-size-adjust:100%;color-scheme:light
 }
@@ -27,10 +28,11 @@ html{scroll-behavior:smooth;scroll-padding-top:5rem}
 /* Cabeçalho */
 .top{background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 .top-inner,.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
+.top-inner{width:min(1360px,calc(100% - 48px))}
 .brand{display:flex;align-items:center;gap:.7rem;font-weight:750;text-decoration:none;line-height:1.2;color:var(--ink);flex:none}
 .brand small{display:block;font-weight:500;color:var(--muted);margin-top:2px;font-size:.82rem}
 .mark{display:grid;place-items:center;background:var(--btn);color:var(--btn-ink);width:38px;height:38px;border-radius:10px;font-size:.85rem;font-weight:800;letter-spacing:.02em}
-.top nav{display:flex;gap:.25rem;min-width:0}
+.top nav{display:flex;flex-wrap:wrap;gap:.25rem;min-width:0}
 .top nav a{font-weight:600;text-decoration:none;font-size:.9rem;color:var(--muted);padding:.5rem .7rem;border-radius:8px;white-space:nowrap}
 .top nav a:hover{background:var(--soft);color:var(--ink)}
 .top nav a.nav-active,.top nav a[aria-current]{color:var(--ink);background:var(--accent-soft)}
@@ -102,7 +104,7 @@ section[id]{scroll-margin-top:5rem}
 .plot-value{font-size:12px;font-weight:750;text-anchor:middle;fill:var(--ink)!important;paint-order:stroke fill;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round}
 .plot-month{font-size:13px;text-anchor:middle;fill:var(--muted)!important}
 .plot-month.is-selected{fill:var(--ink)!important;font-weight:750}
-.plot-axis{font-size:11.5px;text-anchor:end;fill:var(--muted)!important}
+.plot-axis{font-size:var(--plot-axis-font-size);text-anchor:end;fill:var(--muted)!important}
 .plot-tip{position:absolute;top:2px;transform:translateX(-50%);background:var(--ink);color:var(--paper);border-radius:8px;padding:.5rem .7rem;font-size:.85rem;line-height:1.45;pointer-events:none;white-space:nowrap;z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .plot-tip[hidden]{display:none}
 .plot-tip strong{display:block;margin-bottom:.15rem}
@@ -415,15 +417,17 @@ body{transition:background-color .35s,color .35s}
   #chart .plot-reading b{display:block}
   #finance-table th,#finance-table td{padding:.52rem .44rem}
 }
-@media(max-width:900px){
-  .has-mobile-menu .brand{min-width:0}
+@media(max-width:1280px){
+  .top-inner{flex-wrap:wrap;padding:.55rem 0;gap:.4rem}
+  .has-mobile-menu .brand{order:0;flex:1;min-width:0}
   .has-mobile-menu .mobile-menu-toggle{display:inline-flex;align-items:center;justify-content:center;order:1;min-height:44px;border:1px solid rgba(255,255,255,.42);border-radius:8px;background:transparent;color:#fff;padding:0 .65rem;font:inherit;font-size:.86rem;font-weight:650}
   .has-mobile-menu .theme-toggle{order:2}
-  .has-mobile-menu nav{order:3;grid-template-columns:repeat(2,minmax(0,1fr));padding:.25rem 0 .35rem}
+  .has-mobile-menu nav{display:grid;order:3;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:.25rem 0 .35rem;overflow:visible;mask-image:none;-webkit-mask-image:none}
   .has-mobile-menu .mobile-menu-toggle[aria-expanded=false]~nav{display:none}
-  .has-mobile-menu nav a{justify-items:start;text-align:left;padding:.5rem .55rem;font-size:.88rem}
+  .has-mobile-menu nav a{justify-items:start;text-align:left;padding:.5rem .55rem;font-size:.88rem;white-space:normal}
 }
 @media(max-width:620px){
+  .top-inner{width:calc(100% - 32px)}
   .has-mobile-menu .theme-toggle{min-height:44px}
   .priority-list span,.home-method{font-size:.94rem}
   .panel-actions{display:grid;grid-template-columns:1fr 1fr}
@@ -455,6 +459,9 @@ body{transition:background-color .35s,color .35s}
   .entry-filters>div:first-child{grid-column:1/-1}
   .entry-table th,.entry-table td{padding:.5rem .35rem}
   .entry-table th:first-child{overflow-wrap:anywhere}
+}
+@media(max-width:480px){
+  .entry-filters{grid-template-columns:minmax(0,1fr)}
 }
 @media print{
   .entries .top,.entries .skip,.entry-filters,#entry-export,.entry-downloads{display:none!important}

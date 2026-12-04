@@ -1,4 +1,5 @@
 'use strict';
+const axisMeasure = document.createElement('canvas').getContext('2d');
 /*
   Gráfico SVG responsivo (colunas ou linhas). Mesma API de antes.
   - Largura confortável: mostra o valor de todas as colunas.
@@ -46,11 +47,26 @@ function paintChart(target, host) {
   const reading = target.querySelector('.plot-reading');
   const multi = datasets.length > 1;
   const fullStride = kind === 'line' ? 103 : (multi ? columnSpacing : 103);
-  const fullOffset = 83, fullGutter = 27;
+  const readings = datasets.flatMap(item => item.values);
+  const lower = minimum ?? Math.min(0, ...readings);
+  const upper = maximum ?? Math.max(1, ...readings) * 1.07;
+  const ticks = [...new Set([lower, lower + (upper - lower) / 2, upper, 0])].sort((a, b) => a - b)
+    .filter(tick => tick === 0 || Math.abs(tick) >= (upper - lower) * .07);
+  const tickLabels = ticks.map(value => axisFormatter(value));
+  if (axisMeasure) {
+    const style = getComputedStyle(target);
+    const axisFontSize = style.getPropertyValue('--plot-axis-font-size').trim();
+    axisMeasure.font = axisFontSize + ' ' + style.fontFamily;
+  }
+  const tickWidth = Math.max(...tickLabels.map(label => axisMeasure
+    ? axisMeasure.measureText(label).width
+    : label.length * 12));
+  const tickOffset = Math.ceil(tickWidth) + 12;
+  const fullOffset = Math.max(83, tickOffset), fullGutter = 27;
   const fullWidth = fullOffset + fullGutter + fullStride * labels.length;
   const avail = target.clientWidth;
   const compact = avail > 0 && avail < fullWidth;
-  const offset = compact ? (avail < 460 ? 46 : 52) : fullOffset;
+  const offset = compact ? Math.max(avail < 460 ? 46 : 52, tickOffset) : fullOffset;
   const gutter = compact ? 8 : fullGutter;
   const room = compact ? Math.floor((avail - offset - gutter) / labels.length * 100) / 100 : fullStride;
   const minStride = labels.every(label => String(label).length <= 3) ? 23 : 30;
@@ -63,9 +79,6 @@ function paintChart(target, host) {
   const barWidth = compact ? Math.min(columnWidth, stride * (multi ? .34 : .56)) : columnWidth;
   const barGap = compact ? barWidth + 2 : Math.floor(stride / 2);
 
-  const readings = datasets.flatMap(item => item.values);
-  const lower = minimum ?? Math.min(0, ...readings);
-  const upper = maximum ?? Math.max(1, ...readings) * 1.07;
   const x = index => offset + (index + .5) * stride;
   const y = value => top + (upper - value) / (upper - lower) * (bottom - top);
   const baseline = y(0);
@@ -79,12 +92,10 @@ function paintChart(target, host) {
   };
   const background = selected === null ? '' :
     '<rect class="plot-sel" x="' + (x(selected) - stride / 2 + 2) + '" y="5" width="' + (stride - 4) + '" height="262" rx="6"/>';
-  const ticks = [...new Set([lower, lower + (upper - lower) / 2, upper, 0])].sort((a, b) => a - b)
-    .filter((tick, index, all) => tick === 0 || !all.some(other => other === 0 && Math.abs(tick - other) < (upper - lower) * .07));
-  const grid = ticks.map(value =>
+  const grid = ticks.map((value, index) =>
     '<line class="' + (value === 0 ? 'plot-zero' : 'plot-grid') + '" x1="' + offset + '" x2="' + (width - gutter) +
     '" y1="' + y(value) + '" y2="' + y(value) + '"/><text class="plot-axis" x="' + (offset - 8) + '" y="' + (y(value) + 4) + '">' +
-    axisFormatter(value) + '</text>').join('');
+    tickLabels[index] + '</text>').join('');
 
   const marks = datasets.map((item, s) => {
     if (kind === 'line') {
