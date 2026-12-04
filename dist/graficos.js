@@ -1,52 +1,134 @@
 'use strict';
-function drawLabeledChart(target,{labels,datasets,kind='columns',formatter,axisFormatter,selected=0,
-  onSelect, minimum, maximum, reveal=false, columnSpacing=122, columnWidth=30}) {
-  const host=target.querySelector('.plot-scroll') || document.createElement('div');
-  if(!host.parentNode){
-    host.className='plot-scroll';
-    host.tabIndex=0;
-    host.setAttribute('aria-label','Gráfico rolável');
+/*
+  Gráfico SVG responsivo (colunas ou linhas). Mesma API de antes.
+  - Largura confortável: mostra o valor de todas as colunas.
+  - Tela estreita (modo compacto): ajusta as colunas ao contêiner, sem rolagem,
+    e rotula só o mês selecionado. Os demais valores aparecem no tooltip.
+  - Tooltip ao passar o mouse/tocar; clique seleciona o mês (onSelect).
+*/
+function drawLabeledChart(target, options) {
+  let host = target.querySelector('.plot-scroll');
+  if (!host) {
+    host = document.createElement('div');
+    host.className = 'plot-scroll';
+    host.tabIndex = 0;
+    host.setAttribute('aria-label', 'Gráfico. Use as opções acima para escolher o mês.');
     target.replaceChildren(host);
   }
-  const offset=83, gutter=27, height=275, bottom=238, top=31;
-  const stride=kind==='line' ? 103 : (datasets.length===1 ? 103 : columnSpacing);
-  const width=offset+gutter+stride*labels.length;
-  const readings=datasets.flatMap(item=>item.values);
-  const lower=minimum ?? Math.min(0,...readings);
-  const upper=maximum ?? Math.max(1,...readings)*1.07;
-  const x=index=>offset+(index+.5)*stride;
-  const y=value=>top+(upper-value)/(upper-lower)*(bottom-top);
-  const baseline=y(0);
-  const labelMarker=(value,cx,cy,color)=>'<text class="plot-value" x="'+cx+'" y="'+cy+'" fill="'+color+'">'+formatter(value)+'</text>';
-  const background=selected===null?'':'<rect x="'+(x(selected)-stride/2+3)+'" y="5" width="'+(stride-6)+'" height="262" rx="5" fill="#edf3e8"/>';
-  const ticks=[...new Set([lower, lower+(upper-lower)/2, upper, 0])].sort((a,b)=>a-b)
-    .filter((tick,index,all)=>tick===0||!all.some(other=>other===0&&Math.abs(tick-other)<(upper-lower)*.07));
-  const grid=ticks.map(value=>'<line x1="'+offset+'" x2="'+(width-gutter)+'" y1="'+y(value)+'" y2="'+y(value)+'" stroke="'+(value===0?'#8c9c93':'#dde4db')+'"/><text class="plot-axis" x="'+(offset-9)+'" y="'+(y(value)+4)+'">'+axisFormatter(value)+'</text>').join('');
-  const marks=datasets.map((item,s)=>{
-    if(kind==='line'){
-      const path=item.values.map((value,index)=>x(index)+','+y(value)).join(' ');
-      const points=item.values.map((value,index)=>{
-        const cx=x(index),cy=y(value);
-        const other=datasets.find((_,j)=>j!==s);
-        const above=!other||value>other.values[index]||(value===other.values[index]&&s===0);
-        return '<circle cx="'+cx+'" cy="'+cy+'" r="'+(index===selected?4.5:3.3)+'" fill="'+item.color+'"/>'+labelMarker(value,cx,cy+(above?-10:17),item.color);
+  target._chartOptions = options;
+  paintChart(target, host);
+  if (!target._chartObserver && 'ResizeObserver' in window) {
+    let lastWidth = target.clientWidth;
+    target._chartObserver = new ResizeObserver(() => {
+      if (Math.abs(target.clientWidth - lastWidth) > 1) {
+        lastWidth = target.clientWidth;
+        paintChart(target, host);
+      }
+    });
+    target._chartObserver.observe(target);
+  }
+}
+
+function paintChart(target, host) {
+  const {labels, datasets, kind = 'columns', formatter, axisFormatter, selected = 0,
+    onSelect, minimum, maximum, reveal = false, columnSpacing = 122, columnWidth = 30} = target._chartOptions;
+  const multi = datasets.length > 1;
+  const fullStride = kind === 'line' ? 103 : (multi ? columnSpacing : 103);
+  const fullOffset = 83, fullGutter = 27;
+  const fullWidth = fullOffset + fullGutter + fullStride * labels.length;
+  const avail = target.clientWidth;
+  const compact = avail > 0 && avail < fullWidth;
+  const offset = compact ? (avail < 460 ? 46 : 52) : fullOffset;
+  const gutter = compact ? 8 : fullGutter;
+  const room = compact ? Math.floor((avail - offset - gutter) / labels.length * 100) / 100 : fullStride;
+  const clamped = compact && room < 26;
+  const stride = compact ? Math.max(26, room) : fullStride;
+  const width = offset + gutter + stride * labels.length;
+  const crowded = compact && labels.some(l => String(l).length * 6.6 > stride - 4);
+  const split = label => { const t = String(label); const i = t.search(/[ \/]/); return i > 0 && crowded ? [t.slice(0, i + (t[i] === '/' ? 1 : 0)), t.slice(i + (t[i] === '/' ? 1 : 1))] : [t]; };
+  const height = crowded ? 290 : 275, bottom = 238, top = 31;
+  const barWidth = compact ? Math.min(columnWidth, stride * (multi ? .34 : .56)) : columnWidth;
+  const barGap = compact ? barWidth + 2 : Math.floor(stride / 2);
+
+  const readings = datasets.flatMap(item => item.values);
+  const lower = minimum ?? Math.min(0, ...readings);
+  const upper = maximum ?? Math.max(1, ...readings) * 1.07;
+  const x = index => offset + (index + .5) * stride;
+  const y = value => top + (upper - value) / (upper - lower) * (bottom - top);
+  const baseline = y(0);
+  const showLabel = index => !compact || (index === selected && !(multi && kind !== 'line'));
+  const labelMarker = (value, cx, cy, index) => {
+    if (!showLabel(index)) return '';
+    const text = formatter(value);
+    const half = text.length * 3.7;
+    const safeX = Math.min(Math.max(cx, half + 4), width - half - 4);
+    return '<text class="plot-value" x="' + safeX + '" y="' + cy + '">' + text + '</text>';
+  };
+  const background = selected === null ? '' :
+    '<rect class="plot-sel" x="' + (x(selected) - stride / 2 + 2) + '" y="5" width="' + (stride - 4) + '" height="262" rx="6"/>';
+  const ticks = [...new Set([lower, lower + (upper - lower) / 2, upper, 0])].sort((a, b) => a - b)
+    .filter((tick, index, all) => tick === 0 || !all.some(other => other === 0 && Math.abs(tick - other) < (upper - lower) * .07));
+  const grid = ticks.map(value =>
+    '<line class="' + (value === 0 ? 'plot-zero' : 'plot-grid') + '" x1="' + offset + '" x2="' + (width - gutter) +
+    '" y1="' + y(value) + '" y2="' + y(value) + '"/><text class="plot-axis" x="' + (offset - 8) + '" y="' + (y(value) + 4) + '">' +
+    axisFormatter(value) + '</text>').join('');
+
+  const marks = datasets.map((item, s) => {
+    if (kind === 'line') {
+      const path = item.values.map((value, index) => x(index) + ',' + y(value)).join(' ');
+      const points = item.values.map((value, index) => {
+        const cx = x(index), cy = y(value);
+        const other = datasets.find((_, j) => j !== s);
+        const above = !other || value > other.values[index] || (value === other.values[index] && s === 0);
+        return '<circle cx="' + cx + '" cy="' + cy + '" r="' + (index === selected ? 5 : 3.4) + '" fill="' + item.color +
+          '" stroke="var(--paper)" stroke-width="1.5"/>' + labelMarker(value, cx, cy + (above ? -11 : 19), index);
       }).join('');
-      return '<polyline points="'+path+'" fill="none" stroke="'+item.color+'" stroke-width="2.6" stroke-linejoin="round"/>'+points;
+      return '<polyline pathLength="1" points="' + path + '" fill="none" stroke="' + item.color + '" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>' + points;
     }
-    return item.values.map((value,index)=>{
-      const cx=x(index)+(s-(datasets.length-1)/2)*Math.floor(stride/2);
-      const cy=y(value), fill=value<0?'#9c412c':item.color; const stagger=datasets.length===2 && s===1 && Math.abs(cy-y(datasets[0].values[index]))<16 ? 16 : 0;
-      return '<rect x="'+(cx-columnWidth/2)+'" y="'+Math.min(cy,baseline)+'" width="'+columnWidth+'" height="'+Math.max(1,Math.abs(cy-baseline))+'" rx="3" fill="'+fill+'"/>'+labelMarker(value,cx,cy+(value<0?15:-8)-stagger,fill);
+    return item.values.map((value, index) => {
+      const cx = x(index) + (s - (datasets.length - 1) / 2) * barGap;
+      const cy = y(value), fill = value < 0 ? 'var(--negative)' : item.color;
+      const stagger = multi && s === 1 && Math.abs(cy - y(datasets[0].values[index])) < 16 ? 16 : 0;
+      const dim = selected !== null && index !== selected && compact ? ' opacity=".55"' : '';
+      return '<rect x="' + (cx - barWidth / 2) + '" y="' + Math.min(cy, baseline) + '" width="' + barWidth +
+        '" height="' + Math.max(1, Math.abs(cy - baseline)) + '" rx="3" fill="' + fill + '"' + dim + '/>' +
+        labelMarker(value, cx, cy + (value < 0 ? 16 : -8) - stagger, index);
     }).join('');
   }).join('');
-  const months=labels.map((label,i)=>'<text class="plot-month" x="'+x(i)+'" y="266">'+label+'</text>').join('');
-  const hits=onSelect?labels.map((label,index)=>'<rect x="'+(x(index)-stride/2)+'" y="0" width="'+stride+'" height="'+height+'" fill="transparent" data-index="'+index+'"/>').join(''):'';
-  host.innerHTML='<svg class="labeled-plot" aria-hidden="true" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'">'+background+grid+marks+months+hits+'</svg>';
-  if(reveal && selected!==null && host.scrollWidth>host.clientWidth){
-    host.scrollLeft=Math.max(0,x(selected)-host.clientWidth/2);
+  const months = labels.map((label, i) =>
+    '<text class="plot-month' + (i === selected ? ' is-selected' : '') + '" x="' + x(i) + '" y="' + (crowded ? 260 : 266) + '"' +
+    (crowded ? ' style="font-size:11px"' : '') + '>' + split(label).map((part, k) => '<tspan x="' + x(i) + '" dy="' + (k ? 14 : 0) + '">' + part + '</tspan>').join('') + '</text>').join('');
+  const hits = labels.map((label, index) =>
+    '<rect class="plot-hit" x="' + (x(index) - stride / 2) + '" y="0" width="' + stride + '" height="' + height +
+    '" fill="transparent" data-index="' + index + '"' + (onSelect ? ' style="cursor:pointer"' : '') + '/>').join('');
+
+  const firstPaint = !host.querySelector('svg');
+  host.innerHTML = '<svg class="labeled-plot' + (firstPaint ? ' plot-enter' : '') + '" aria-hidden="true" width="' + width + '" height="' + height +
+    '" viewBox="0 0 ' + width + ' ' + height + '"' + (clamped ? ' style="min-width:' + width + 'px"' : '') + '>' +
+    background + grid + marks + months + hits + '</svg><div class="plot-tip" hidden></div>';
+
+  const svg = host.querySelector('svg');
+  const tip = host.querySelector('.plot-tip');
+  const showTip = index => {
+    tip.innerHTML = '<strong>' + labels[index] + '</strong>' + datasets.map(item =>
+      '<span><i style="background:' + item.color + '"></i>' + item.name + ' <b>' + formatter(item.values[index]) + '</b></span>').join('');
+    tip.hidden = false;
+    const ratio = svg.getBoundingClientRect().width / width;
+    const half = tip.offsetWidth / 2;
+    const left = Math.min(Math.max(x(index) * ratio, half + 4), host.scrollWidth - half - 4);
+    tip.style.left = left + 'px';
+  };
+  svg.addEventListener('pointermove', event => {
+    const hit = event.target.closest('[data-index]');
+    if (hit) showTip(Number(hit.dataset.index)); else tip.hidden = true;
+  });
+  svg.addEventListener('pointerleave', () => { tip.hidden = true; });
+
+  if (reveal && selected !== null && host.scrollWidth > host.clientWidth) {
+    host.scrollLeft = Math.max(0, x(selected) - host.clientWidth / 2);
   }
-  host.onclick=event=>{
-    const hit=event.target.closest('[data-index]');
-    if(hit && onSelect) onSelect(Number(hit.dataset.index));
+  host.onclick = event => {
+    const hit = event.target.closest('[data-index]');
+    if (hit && onSelect) onSelect(Number(hit.dataset.index));
   };
 }

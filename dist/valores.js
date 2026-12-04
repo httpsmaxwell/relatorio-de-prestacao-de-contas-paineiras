@@ -28,11 +28,11 @@ const asPercent = fraction => (fraction*100).toLocaleString('pt-BR',{minimumFrac
 const sum = values => values.reduce((total,value)=>total+value,0);
 const rowsTable = (heads,rows) => '<div class="table-wrap" tabindex="0"><table><thead><tr>'+heads.map(head=>'<th scope="col">'+head+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr><th scope="row">'+row[0]+'</th>'+row.slice(1).map(value=>'<td>'+value+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 const series = (name, values, color) => ({name,values,color});
-const colors = ['#287660','#a56842','#829547'];
+const colors = ['var(--s1)','var(--s2)','var(--s3)'];
 function barPanel(target,{labels,datasets,formatter,initial=labels.length-1,kind='columns',unit='reais',filter=false}) {
   const decimals=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
   let selected=initial;
-  target.innerHTML='<div class="plot-control"><label>Mês <select class="plot-period"></select></label></div><p class="plot-unit">Valores em '+unit+'. Deslize o gráfico para ver todos os meses.</p><div class="plot-host"></div><div class="value-strip" aria-live="polite"></div>';
+  target.innerHTML='<div class="plot-control"><label>Mês <select class="plot-period"></select></label></div><p class="plot-unit">Valores em '+unit+'. Toque ou passe o cursor sobre uma coluna para ver os valores do mês.</p><div class="plot-host"></div><div class="value-strip" aria-live="polite"></div>';
   const control=target.querySelector('.plot-control');
   const period=target.querySelector('.plot-period');
   const plot=target.querySelector('.plot-host');

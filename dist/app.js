@@ -30,9 +30,9 @@ const issues = [
 ];
 const plotNumbers = new Intl.NumberFormat("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
 const chartOptions = {
-  fluxos:{title:'Quanto entrou e quanto saiu por mês',kind:'columns',series:[['Receitas','revenue','#286c5a'],['Despesas','expense','#965126']], min:0,max:18000000,step:6000000, note:'As receitas se mantiveram próximas entre os meses. Junho teve a maior despesa, R$ 156.714,24.'},
-  resultado:{title:'Resultado de cada mês',kind:'columns',series:[['Resultado','result','#286c5a']], min:-1400000,max:3500000,step:1000000, note:'Fevereiro e junho fecharam com déficit. Março teve o maior superávit, R$ 31.319,62.'},
-  saldos:{title:'Evolução do saldo e da reserva',kind:'line',series:[['Saldo consolidado','balance','#286c5a'],['Reserva bruta','reserve','#965126']], min:0,max:24000000,step:8000000, note:'A reserva bruta cresceu em setembro após o aporte de R$ 48.443,00 da conta corrente.'}
+  fluxos:{title:'Quanto entrou e quanto saiu por mês',kind:'columns',series:[['Receitas','revenue','var(--s1)'],['Despesas','expense','var(--s2)']], min:0,max:18000000,step:6000000, note:'As receitas se mantiveram próximas entre os meses. Junho teve a maior despesa, R$ 156.714,24.'},
+  resultado:{title:'Resultado de cada mês',kind:'columns',series:[['Resultado','result','var(--s1)']], min:-1400000,max:3500000,step:1000000, note:'Fevereiro e junho fecharam com déficit. Março teve o maior superávit, R$ 31.319,62.'},
+  saldos:{title:'Evolução do saldo e da reserva',kind:'line',series:[['Saldo consolidado','balance','var(--s1)'],['Reserva bruta','reserve','var(--s2)']], min:0,max:24000000,step:8000000, note:'A reserva bruta cresceu em setembro após o aporte de R$ 48.443,00 da conta corrente.'}
 };
 const get = id => document.getElementById(id);
 let currentChart = 'fluxos';
@@ -55,7 +55,7 @@ function drawChart(reveal=false) {
   });
   get('chart-values').textContent=series.map(([label,key])=>label+' '+format(months[chosen][key])).join(' · ');
   get('finance-chart-title').textContent=title;
-  get('chart-legend').innerHTML=series.map(([label,,color])=>'<span style="--swatch:'+color+'">'+label+'</span>').join('')+(currentChart==='resultado'?'<span style="--swatch:#9c412c">Déficit</span>':'');
+  get('chart-legend').innerHTML=series.map(([label,,color])=>'<span style="--swatch:'+color+'">'+label+'</span>').join('')+(currentChart==='resultado'?'<span style="--swatch:var(--negative)">Déficit</span>':'');
   get('chart-note').textContent=note;
 }
 function buttons(id,attr,action) {

@@ -45,7 +45,7 @@ function initEnergyExplorer(){
     const peak=Math.max(...energyBills.flatMap(month=>indices.map(index=>month.entries[index][0])));
     drawLabeledChart(el('energy-compare-chart'),{
       labels:indices.map(index=>energyUnits[index].short),
-      datasets:[{name:'kWh',color:'#287660',values}],
+      datasets:[{name:'kWh',color:'var(--s1)',values}],
       formatter:fmt,axisFormatter:v=>fmt(Math.round(v)),maximum:Math.ceil(peak/400)*400,selected:null,onSelect:index=>{
         unit.value=String(indices[index]);
         history();
@@ -60,7 +60,7 @@ function initEnergyExplorer(){
     const index=Number(unit.value), item=energyUnits[index];
     const values=energyBills.map(bill=>bill.entries[index][0]);
     drawLabeledChart(el('kwh-chart'),{
-      labels:periods,datasets:[{name:item.name,color:'#287660',values}],
+      labels:periods,datasets:[{name:item.name,color:'var(--s1)',values}],
       formatter:fmt,axisFormatter:v=>fmt(Math.round(v)),kind:'line',selected:null
     });
     el('energy-unit-label').textContent=item.name+' · Unidade consumidora '+item.uc;
