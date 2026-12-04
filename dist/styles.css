@@ -752,6 +752,13 @@ body { overflow-x: clip; }
 .top .theme-toggle { color: var(--color-text); background: var(--color-surface); border-color: var(--color-line); }
 .top .theme-toggle, .top .mobile-menu-toggle { min-height: var(--target-min); }
 .top .theme-toggle:hover { color: var(--color-brand-strong); background: var(--color-soft); }
+.top .mobile-menu-toggle {
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+}
+.top .mobile-menu-toggle:hover { color: var(--color-brand-strong); background: var(--color-soft); }
 .top a:focus-visible, .top button:focus-visible { outline-color: var(--color-focus); }
 .hero, .detail-hero { background: var(--color-page); overflow: visible; }
 .hero::after, .detail-hero::after { content: none; }
