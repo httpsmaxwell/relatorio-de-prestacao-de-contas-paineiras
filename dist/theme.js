@@ -9,6 +9,39 @@
     var b=document.getElementById('theme-toggle');
     if(b){var d=t==='dark';b.setAttribute('aria-pressed',String(d));b.setAttribute('aria-label',d?'Mudar para o modo claro':'Mudar para o modo escuro');b.querySelector('.t-label').textContent=d?'Modo claro':'Modo escuro'}
   }
+  function installBottomNavigation() {
+    const shortcuts = [
+      ['Início', 'index.html#inicio'],
+      ['Consumo', 'consumo.html'],
+      ['Pendências', 'index.html#pendencias'],
+      ['Buscar', 'lancamentos.html']
+    ];
+    const navigation = document.createElement('nav');
+    navigation.className = 'bottom-nav';
+    navigation.setAttribute('aria-label', 'Atalhos do portal');
+    const page = location.pathname.split('/').pop() || 'index.html';
+    const home = page === 'index.html';
+    const links = shortcuts.map(([label, href], index) => {
+      const link = document.createElement('a');
+      link.textContent = label;
+      link.href = home && (index === 0 || index === 2) ? href.split('index.html')[1] : href;
+      navigation.append(link);
+      return link;
+    });
+    function markCurrent() {
+      const onIssues = location.hash === '#pendencias' || location.hash.startsWith('#pendencia-');
+      const active = home ? (onIssues ? 2 : 0) : page === 'consumo.html' ? 1 : page === 'lancamentos.html' ? 3 : -1;
+      links.forEach((link, index) => {
+        if (index === active) link.setAttribute('aria-current', home ? 'location' : 'page');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    document.querySelector('main').before(navigation);
+    document.body.classList.add('has-bottom-nav');
+    window.addEventListener('hashchange', markCurrent);
+    markCurrent();
+  }
+
   apply(read()==='dark'?'dark':'light');
   document.addEventListener('DOMContentLoaded',function(){
     var bar=document.querySelector('.top-inner');if(!bar)return;
@@ -36,6 +69,7 @@
     var b=document.createElement('button');b.type='button';b.id='theme-toggle';b.className='theme-toggle';
     b.innerHTML='<svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="t-label"></span>';
     bar.appendChild(b);
+    installBottomNavigation();
     if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
       var items=document.querySelectorAll('.content>section,.detail-main>section .panel,.metrics article,.topic-links a,.report-banner,.gap-card,.cards-two .panel,.insight');
       var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -6% 0px'});

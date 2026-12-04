@@ -2,13 +2,13 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="Busca de lançamentos selecionados nas contas do Vista das Paineiras.">
   <title>Lançamentos selecionados | Vista das Paineiras</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=ajustes-responsivos-1">
-  <script src="theme.js?v=leitura-moradores"></script>
+  <link rel="stylesheet" href="styles.css?v=layout-celular">
+  <script src="theme.js?v=layout-celular"></script>
   <script src="dados-lancamentos.js" defer></script>
   <script src="lancamentos.js" defer></script>
 </head>
@@ -46,6 +46,7 @@
             <tbody id="entry-rows"></tbody>
           </table>
         </div>
+        <ul id="entry-cards" class="entry-cards" aria-label="Resultados da pesquisa" hidden></ul>
         <p>Os registros têm bases diferentes, como valor pago ou total de uma rubrica. Consulte a descrição e a fonte de cada linha.</p>
       </section>
       <section class="panel entry-downloads" aria-labelledby="entry-download-title">

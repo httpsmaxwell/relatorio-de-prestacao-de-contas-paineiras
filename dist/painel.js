@@ -8,6 +8,15 @@ const theme = document.getElementById('issue-theme');
 const status = document.getElementById('issue-status');
 const priority = document.getElementById('issue-priority');
 const copyStatus = document.getElementById('copy-status');
+const shortcuts = document.getElementById('issue-shortcuts');
+const showAll = document.getElementById('issue-show-all');
+const compactIssues = matchMedia('(max-width: 620px)');
+let usingInitialPriority = true;
+
+function syncInitialPriority() {
+  if (usingInitialPriority) priority.value = compactIssues.matches ? 'alta' : '';
+  applyFilters();
+}
 
 function applyFilters() {
   let count = 0;
@@ -21,12 +30,18 @@ function applyFilters() {
   }
   document.getElementById('issue-count').textContent = count + ' de ' + cards.length + ' itens';
   document.getElementById('issue-empty').hidden = count !== 0;
+  showAll.hidden = count === cards.length;
+  for (const chip of shortcuts.querySelectorAll('button')) {
+    const select = chip.dataset.field === 'status' ? status : priority;
+    chip.setAttribute('aria-pressed', String(select.value === chip.dataset.value));
+  }
 }
 
 function openLinkedItem() {
   const card = cards.find(item => location.hash === '#' + item.id);
   if (!card) return;
   if (card.hidden) {
+    usingInitialPriority = false;
     filters.reset();
     applyFilters();
   }
@@ -63,7 +78,28 @@ async function copyText(text) {
 
 filters.hidden = false;
 filterBox.hidden = false;
-filters.addEventListener('change', applyFilters);
+shortcuts.hidden = false;
+compactIssues.addEventListener('change', syncInitialPriority);
+filters.addEventListener('change', () => {
+  usingInitialPriority = false;
+  applyFilters();
+});
+shortcuts.addEventListener('click', event => {
+  const chip = event.target.closest('button');
+  if (!chip) return;
+  const wasSelected = chip.getAttribute('aria-pressed') === 'true';
+  const select = chip.dataset.field === 'status' ? status : priority;
+  usingInitialPriority = false;
+  filters.reset();
+  if (!wasSelected) select.value = chip.dataset.value;
+  applyFilters();
+});
+showAll.addEventListener('click', () => {
+  usingInitialPriority = false;
+  filters.reset();
+  applyFilters();
+  document.getElementById('issue-count').focus();
+});
 filters.addEventListener('submit', event => event.preventDefault());
 for (const button of dashboard.querySelectorAll('[data-copy]')) button.hidden = false;
 dashboard.addEventListener('click', async event => {
@@ -79,5 +115,5 @@ dashboard.addEventListener('click', async event => {
   }
 });
 window.addEventListener('hashchange', openLinkedItem);
-applyFilters();
+syncInitialPriority();
 openLinkedItem();
