@@ -37,7 +37,7 @@ function drawLabeledChart(target, options) {
 function paintChart(target, host) {
   const {labels, datasets, kind = 'columns', formatter, axisFormatter, selected = 0,
     onSelect, minimum, maximum, reveal = false, columnSpacing = 122, columnWidth = 30,
-    detailLabels = labels, detailFormatter = formatter} = target._chartOptions;
+    detailLabels = labels, detailFormatter = formatter, showSelection = false} = target._chartOptions;
   const reading = target.querySelector('.plot-reading');
   const multi = datasets.length > 1;
   const fullStride = kind === 'line' ? 103 : (multi ? columnSpacing : 103);
@@ -130,7 +130,7 @@ function paintChart(target, host) {
     tip.style.left = left + 'px';
   };
   svg.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || target._chartReading != null) return;
+    if (showSelection || event.pointerType !== 'mouse' || target._chartReading != null) return;
     const hit = event.target.closest('[data-index]');
     if (hit) showTip(Number(hit.dataset.index)); else tip.hidden = true;
   });
@@ -146,6 +146,8 @@ function paintChart(target, host) {
   if (target._chartReading != null) {
     target._chartReading = selected ?? target._chartReading;
     showReading(target._chartReading);
+  } else if (showSelection && selected !== null) {
+    showReading(selected);
   } else {
     reading.hidden = true;
     reading.textContent = '';
@@ -168,8 +170,11 @@ function paintChart(target, host) {
     if (event.key === 'Escape') {
       tip.hidden = true;
       target._chartReading = null;
-      reading.hidden = true;
-      reading.textContent = '';
+      if (showSelection && selected !== null) showReading(selected);
+      else {
+        reading.hidden = true;
+        reading.textContent = '';
+      }
       return;
     }
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;

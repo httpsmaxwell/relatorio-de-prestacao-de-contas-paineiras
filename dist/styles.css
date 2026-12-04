@@ -346,3 +346,44 @@ body{transition:background-color .35s,color .35s}
   .metrics article{flex-wrap:wrap;gap:.25rem .65rem}
   .metrics strong{font-size:clamp(1.05rem,5vw,1.2rem)}
 }
+
+/* Entrada e painel de acompanhamento */
+.update-date{color:var(--muted);font-size:.88rem;margin:.55rem 0 .85rem}
+.priority-list{display:grid;gap:.55rem;margin:.55rem 0 0;padding-left:1.15rem}
+.priority-list li{padding-left:.15rem}
+.priority-list a,.priority-list span{display:block}
+.priority-list span{font-size:.86rem;color:var(--muted);line-height:1.4}
+.home-method{margin:.85rem 0 0;color:var(--muted);font-size:.9rem}
+.panel-actions{margin:.5rem 0 .9rem}
+.panel-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+.panel-filters label{display:flex;flex-direction:column;gap:.2rem;font-size:.88rem;font-weight:700}
+.panel-filters select,#whatsapp-text{max-width:100%;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:.45rem .6rem;font:inherit}
+.panel-filters select{min-height:44px;font-size:1rem}
+.tracked-issue{scroll-margin-top:105px}
+.tracked-issue summary{grid-template-columns:minmax(0,1fr) auto auto}
+.tracked-issue summary .issue-heading,.tracked-issue summary .issue-heading strong,.issue-code{display:block}
+.issue-code,.issue-priority{font-size:.78rem;color:var(--muted)}
+.issue-badges{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.pill.conciliada{background:var(--soft);color:var(--jade)}
+.issue-priority{font-weight:700}
+.share-panel{margin-top:1rem}
+.share-panel summary{font-weight:750}
+#whatsapp-text{width:100%;margin:.35rem 0 .6rem;line-height:1.5;resize:vertical}
+#copy-status:empty{display:none}
+#copy-status{color:var(--jade);font-weight:700}
+.panel-copy-fallback{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.panel-filters[hidden],.tracked-issue[hidden],#pendencias button[hidden]{display:none!important}
+@media(max-width:620px){
+  .hero.compact .hero-inner{gap:.85rem;padding-block:1.15rem}
+  .hero.compact .intro{margin:.35rem 0 .6rem}
+  .hero.compact .hero-note{padding:.75rem .85rem}
+  .hero.compact .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+  .hero.compact .actions .button{padding:.45rem .25rem}
+  .panel-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panel-filters label:first-child{grid-column:1/-1}
+  .tracked-issue{scroll-margin-top:12px}
+  .tracked-issue summary{grid-template-columns:minmax(0,1fr) auto}
+  .tracked-issue summary .issue-badges{grid-column:1;grid-row:2}
+  .tracked-issue summary .pill{grid-row:auto}
+  .tracked-issue .actions a{display:flex;align-items:center;min-height:44px}
+}
