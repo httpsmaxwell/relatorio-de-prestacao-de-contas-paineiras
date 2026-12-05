@@ -42,17 +42,27 @@ function initEnergyExplorer(){
     const bill=energyBills[Number(billing.value)];
     el('energy-compare-period').textContent=bill.period+' · consumo em kWh';
     const indices=energyUnits.map((_,index)=>index).filter(index=>scope.value==='towers'?index<6:index>=6);
-    const values=indices.map(index=>bill.entries[index][0]);
-    const peak=Math.max(...energyBills.flatMap(month=>indices.map(index=>month.entries[index][0])));
-    drawLabeledChart(el('energy-compare-chart'),{
-      labels:indices.map(index=>energyUnits[index].short),
+    const towerScope=scope.value==='towers';
+    const mainIndices=indices.filter(index=>!towerScope||index!==3);
+    const renderComparison=(target,chartIndices)=>{
+      const values=chartIndices.map(index=>bill.entries[index][0]);
+      const peak=Math.max(...energyBills.flatMap(month=>chartIndices.map(index=>month.entries[index][0])));
+      drawLabeledChart(target,{
+      labels:chartIndices.map(index=>energyUnits[index].short),
       datasets:[{name:'kWh',color:'var(--s1)',values}],
-      detailLabels:indices.map(index=>energyUnits[index].name),
-      formatter:fmt,axisFormatter:v=>fmt(Math.round(v)),maximum:Math.ceil(peak/400)*400,selected:null,onSelect:index=>{
-        unit.value=String(indices[index]);
+      detailLabels:chartIndices.map(index=>energyUnits[index].name),
+      formatter:fmt,axisFormatter:v=>fmt(Math.round(v)),maximum:Math.ceil(peak/400)*400,minimum:0,selected:null,onSelect:index=>{
+        unit.value=String(chartIndices[index]);
         history();
       }
-    });
+      });
+    };
+    renderComparison(el('energy-compare-chart'),mainIndices);
+    const towerFour=el('energy-tower-four');
+    if(towerFour){
+      towerFour.hidden=!towerScope;
+      if(towerScope) renderComparison(towerFour.querySelector('.energy-tower-four-chart'),[3]);
+    }
     el('energy-month-table').innerHTML=rowsTable(['Unidade','kWh','Onde conferir'],indices.map(index=>[
       energyUnits[index].name,fmt(bill.entries[index][0]),source(bill,bill.entries[index])
     ]));
@@ -65,7 +75,7 @@ function initEnergyExplorer(){
       labels:periods,datasets:[{name:item.name,color:'var(--s1)',values}],
       detailLabels:energyBills.map(bill=>bill.period),
       detailFormatter:value=>fmt(value)+' kWh',
-      formatter:fmt,axisFormatter:v=>fmt(Math.round(v)),kind:'line',selected:null
+      formatter:fmt,axisFormatter:v=>fmt(Math.round(v)),kind:'line',minimum:0,maximum:Math.ceil(Math.max(...energyBills.flatMap(bill=>bill.entries[index][0]))/400)*400,selected:null
     });
     el('energy-unit-label').textContent=item.name;
     el('kwh-table').innerHTML=rowsTable(['Mês faturado','kWh','Onde conferir'],energyBills.map((bill,i)=>[

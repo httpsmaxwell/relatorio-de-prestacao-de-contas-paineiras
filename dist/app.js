@@ -69,7 +69,7 @@ function drawChart(reveal = false) {
     formatter: value => plotNumbers.format(value / 100),
     detailFormatter: format,
     detailLabels: months.map(month => month.name + ' de ' + year),
-    axisFormatter: value => value === 0 ? '0' : Math.round(value / 100000).toLocaleString('pt-BR') + ' mil',
+    axisFormatter: value => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',notation:'compact',maximumFractionDigits:0}).format(value/100),
     selected: selectedMonth, reveal, showSelection: true, readingFirst: true,
     onSelect: index => selectMonth(index, false)
   });
@@ -100,7 +100,7 @@ function showMonth() {
   const m = months[selectedMonth];
   const original=originalUrls.get(m.slug);
   get('month-detail').className='month-detail';
-  get('month-detail').innerHTML='<h3>'+m.name+' de '+year+'</h3><p>'+m.note+'</p><p>Entradas <strong>'+format(m.revenue)+'</strong> · Gastos <strong>'+format(m.expense)+'</strong> · Resultado <strong>'+format(m.result)+'</strong></p><p>'+m.pages+' páginas digitais · '+m.gaps+' saltos na numeração das folhas.</p><div class="actions"><a class="button dark" href="'+m.report+'">Abrir relatório mensal</a>'+(original?'<a class="button dark" href="'+original+'" target="_blank" rel="noopener">Abrir original local</a>':'')+'</div>';
+    get('month-detail').innerHTML='<h3>'+m.name+' de '+year+'</h3><p>'+m.note+'</p><div class="month-kpis" aria-label="Resumo financeiro de '+m.name+'"><article><span>Entradas</span><strong>'+format(m.revenue)+'</strong></article><article><span>Gastos</span><strong>'+format(m.expense)+'</strong></article><article><span>Resultado</span><strong>'+format(m.result)+'</strong></article></div><p>'+m.pages+' páginas digitais · '+m.gaps+' saltos na numeração das folhas.</p><div class="actions"><a class="button dark" href="'+m.report+'">Abrir relatório mensal</a>'+(original?'<a class="button dark" href="'+original+'" target="_blank" rel="noopener">Abrir original local</a>':'')+'</div>';
 }
 for (const select of [chartMonth, selection].filter(Boolean)) {
   select.addEventListener('change', () => selectMonth(Number(select.value)));

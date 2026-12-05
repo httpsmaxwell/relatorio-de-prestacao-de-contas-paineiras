@@ -6,15 +6,15 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Prestações de contas e revisão documental do Vista das Paineiras, janeiro a setembro de 2026.">
 <title>Painel de pendências | Vista das Paineiras</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b4a3c"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Vista das Paineiras"><meta property="og:title" content="Vista das Paineiras | Prestação de contas"><meta property="og:description" content="Prestações de contas e revisão documental do Vista das Paineiras, janeiro a setembro de 2026."><meta property="og:image" content="https://prestacao-de-contas-paineiras.netlify.app/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><script src="theme.js?v=portal-simples"></script><link rel="stylesheet" href="styles.css?v=design-2026-12-04-2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b4a3c"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Vista das Paineiras"><meta property="og:title" content="Vista das Paineiras | Prestação de contas"><meta property="og:description" content="Prestações de contas e revisão documental do Vista das Paineiras, janeiro a setembro de 2026."><meta property="og:image" content="https://prestacao-de-contas-paineiras.netlify.app/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><script src="theme.js?v=portal-simples"></script><link rel="stylesheet" href="styles.css?v=design-2026-12-04-3">
 
-<script src="painel.js?v=layout-notebook" defer></script>
+<script src="painel.js?v=copy-link-action-2" defer></script>
 </head>
 <body data-page="pendencias">
 <a class="skip" href="#principal">Ir para o conteúdo</a>
 <header class="top"><div class="shell top-inner">
 <a class="brand" href="index.html"><span class="mark" aria-hidden="true">VP</span><span>Vista das Paineiras<small>Comissão de moradores</small></span></a>
-<nav aria-label="Navegação principal"><a href="mensal.html">Mês a mês</a><a href="consumo.html">Consumo</a><a href="contratos.html">Contratos</a><a href="communy.html">App e PDFs</a><a href="pendencias.html" aria-current="page">Pendências</a><a href="documentos.html">Documentos</a><a href="lacunas.html">Fontes e lacunas</a><a href="revisao.html">O que mudou</a></nav>
+<nav aria-label="Navegação principal"><a href="mensal.html">Mês a mês</a><a href="consumo.html">Consumo</a><a href="contratos.html">Contratos</a><a href="communy.html">App e PDFs</a><a href="pendencias.html" class="nav-active" aria-current="page">Pendências</a><a href="documentos.html">Documentos</a><a href="lacunas.html">Fontes e lacunas</a><a href="revisao.html">O que mudou</a></nav>
 </div></header>
 <main id="principal">
 <div class="shell content detail-main portal-inner">
@@ -30,10 +30,8 @@
 </div>
 <div class="panel issue-dashboard">
 <div id="issue-shortcuts" class="issue-shortcuts" role="group" aria-label="Filtros rápidos de pendências" hidden>
-  <button type="button" data-field="priority" data-value="alta" aria-pressed="false" aria-controls="issue-list">Alta</button>
-  <button type="button" data-field="status" data-value="aberta" aria-pressed="false" aria-controls="issue-list">Em aberto</button>
-  <button type="button" data-field="status" data-value="parcial" aria-pressed="false" aria-controls="issue-list">Parcial</button>
-  <button type="button" data-field="status" data-value="conciliada" aria-pressed="false" aria-controls="issue-list">Esclarecida</button>
+  <div class="shortcut-group" role="group" aria-label="Prioridade"><strong>Prioridade</strong><button type="button" data-field="priority" data-value="alta" aria-pressed="false" aria-controls="issue-list">Alta</button></div>
+  <div class="shortcut-group" role="group" aria-label="Situação"><strong>Situação</strong><button type="button" data-field="status" data-value="aberta" aria-pressed="false" aria-controls="issue-list">Em aberto</button><button type="button" data-field="status" data-value="parcial" aria-pressed="false" aria-controls="issue-list">Parcial</button><button type="button" data-field="status" data-value="conciliada" aria-pressed="false" aria-controls="issue-list">Esclarecida</button></div>
 </div>
 <details id="panel-filter-box" class="table-toggle" hidden><summary>Filtrar por tema, situação ou prioridade</summary><form id="panel-filters" class="panel-filters" hidden>
 <label for="issue-theme">Tema<select id="issue-theme"><option value="">Todos</option><option value="financas">Finanças e repasses</option><option value="consumo">Água e consumo</option><option value="contratos">Contratos e seguro</option><option value="documentos">Atas e certidões</option><option value="historico">Patrimônio e outros</option></select></label>
@@ -52,7 +50,7 @@
 <p>AGI de 15/12/2023, p. 3 digital, atribui à MRV água/energia comuns até o primeiro vencimento após a comunicação de entrega ou recebimento das áreas comuns, o que ocorresse antes. O condomínio assumiria posteriormente, inclusive durante a troca de titularidade. Termo identifica matrícula [código omitido]. A previsão de água em 9 meses é R$ 85.500,00, e a rubrica Consumo dos nove livros fecha apenas com energia, gás e telefonia.</p>
 <p class="source-note"><strong>Fonte.</strong> Ata de instalação, p. 3, orçamento e termo de contratação. <a href="consumo.html#agua">Ver contexto e referências</a>.</p>
 </details>
-<div class="actions"><a href="#pendencia-c01">Link deste item</a><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
+<div class="actions"><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
 </div></details>
 <details class="issue tracked-issue" id="pendencia-c02" data-theme-filter="contratos" data-status="parcial" data-priority="alta">
 <summary><span class="issue-heading"><span class="issue-code">C02 · Contratos e seguro</span><strong>Transição de portaria e limpeza</strong><span class="amount">R$ 11.681,29 no PIX residual</span></span><span class="issue-badges"><span class="pill parcial">Parte esclarecida</span> <span class="issue-priority">Prioridade alta</span></span></summary>
@@ -62,7 +60,7 @@
 <p>Vigência contratual prevista a partir de 10/06; na portaria, início efetivo também depende dos requisitos contratuais. As NFs 30 e 31 de junho pagas em julho (pp. 41–44) cobram mensalidades integrais de R$ 35.800,00 e R$ 17.800,00. A NF 31 indica R$ 587,00 de INSS sobre R$ 5.340,00 a 11%; o cálculo simples dá R$ 587,40. Prestadores anteriores também faturaram parte de junho; PIX residual de R$ 11.681,29 em setembro a empresa diferente da emissora.</p>
 <p class="source-note"><strong>Fonte.</strong> Contratos e livros de julho, pp. 41–44, e setembro, pp. 38 e 256–257. <a href="revisao.html#contratos">Ver contexto e referências</a>.</p>
 </details>
-<div class="actions"><a href="#pendencia-c02">Link deste item</a><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
+<div class="actions"><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
 </div></details>
 <details class="issue tracked-issue" id="pendencia-c03" data-theme-filter="contratos" data-status="aberta" data-priority="alta">
 <summary><span class="issue-heading"><span class="issue-code">C03 · Contratos e seguro</span><strong>Identificação na NF de limpeza</strong><span class="amount">R$ 17.800,00 brutos</span></span><span class="issue-badges"><span class="pill aberta">Falta resposta</span> <span class="issue-priority">Prioridade alta</span></span></summary>
@@ -72,7 +70,7 @@
 <p>NFS-e 40, competência julho, no livro de agosto p. 54/f. 114, tem o condomínio como tomador, mas o texto do serviço cita outro condomínio. Bruto R$ 17.800,00 e líquido R$ 16.855,22. Cópia reaparece no livro de setembro, p. 171.</p>
 <p class="source-note"><strong>Fonte.</strong> NFS-e 40, livro de agosto, p. 54 e setembro, p. 171. <a href="revisao.html#contratos">Ver contexto e referências</a>.</p>
 </details>
-<div class="actions"><a href="#pendencia-c03">Link deste item</a><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
+<div class="actions"><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
 </div></details>
 <details class="issue tracked-issue" id="pendencia-d01" data-theme-filter="documentos" data-status="parcial" data-priority="alta">
 <summary><span class="issue-heading"><span class="issue-code">D01 · Atas e certidões</span><strong>Certidões e CND municipal</strong><span class="amount">Cobertura parcial de 2026 documentada</span></span><span class="issue-badges"><span class="pill parcial">Parte esclarecida</span> <span class="issue-priority">Prioridade alta</span></span></summary>
@@ -82,7 +80,7 @@
 <p>Lote complementar é de 2025. Livros contêm cobertura federal para janeiro/fevereiro, CPEN federal até 21/05/2026 em março/abril e CNDT de setembro cobrindo o mês. CRF de 14/09–13/10 não cobre julho/agosto. E-mail e AGO de dezembro mencionam contestação do alvará, sem desfecho.</p>
 <p class="source-note"><strong>Fonte.</strong> Livros mensais, lote de certidões e AGO de 03/12/2025. <a href="lacunas.html#certidoes">Ver contexto e referências</a>.</p>
 </details>
-<div class="actions"><a href="#pendencia-d01">Link deste item</a><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
+<div class="actions"><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
 </div></details>
 <details class="issue tracked-issue" id="pendencia-d02" data-theme-filter="documentos" data-status="parcial" data-priority="alta">
 <summary><span class="issue-heading"><span class="issue-code">D02 · Atas e certidões</span><strong>Aprovação e cobertura documental</strong><span class="amount">552 posições sem folha correspondente</span></span><span class="issue-badges"><span class="pill parcial">Parte esclarecida</span> <span class="issue-priority">Prioridade alta</span></span></summary>
@@ -92,7 +90,7 @@
 <p>AGO de 03/03/2026 aprova out.–dez./2025. O resumo de 23/09 não especifica aprovação formal das contas de 2026. São 552 posições de numeração sem folha correspondente. AGO de dezembro confirma restrição de dados identificáveis de inadimplência nas cópias.</p>
 <p class="source-note"><strong>Fonte.</strong> AGO de 03/03/2026, comunicado de 23/09 e livros mensais. <a href="revisao.html#pedidos">Ver contexto e referências</a>.</p>
 </details>
-<div class="actions"><a href="#pendencia-d02">Link deste item</a><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
+<div class="actions"><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
 </div></details>
 <details class="issue tracked-issue" id="pendencia-f01" data-theme-filter="financas" data-status="aberta" data-priority="alta">
 <summary><span class="issue-heading"><span class="issue-code">F01 · Finanças e repasses</span><strong>Nova cota</strong><span class="amount">R$ 15,01 de redução divulgada</span></span><span class="issue-badges"><span class="pill aberta">Falta resposta</span> <span class="issue-priority">Prioridade alta</span></span></summary>
@@ -102,7 +100,7 @@
 <p>Comunicado da assembleia de 23/09. Integral R$ 396,22 → R$ 381,21 (−3,79%); pontual R$ 371,22 → R$ 356,21 (−4,04%). Queda de R$ 15,01 em ambas. O comunicado anuncia 7,02%. Os créditos de cota identificados em setembro, R$ 138.408,77, ocorreram em 04 e 14/09 (livro de setembro pp. 13, 37–38).</p>
 <p class="source-note"><strong>Fonte.</strong> Assembleia de 23/09 e livro de setembro, pp. 13 e 37–38. <a href="revisao.html#cota">Ver contexto e referências</a>.</p>
 </details>
-<div class="actions"><a href="#pendencia-f01">Link deste item</a><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
+<div class="actions"><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
 </div></details>
 <details class="issue tracked-issue" id="pendencia-f02" data-theme-filter="financas" data-status="parcial" data-priority="alta">
 <summary><span class="issue-heading"><span class="issue-code">F02 · Finanças e repasses</span><strong>Fundo de reserva</strong><span class="amount">R$ 59.123,97 previstos em nove meses</span></span><span class="issue-badges"><span class="pill parcial">Parte esclarecida</span> <span class="issue-priority">Prioridade alta</span></span></summary>
@@ -112,7 +110,7 @@
 <p>Orçamento 2025/2026 item 7.1: R$ 6.569,33/mês, 5% da base orçamentária de R$ 131.386,67. Referência de nove meses R$ 59.123,97; aporte localizado R$ 48.443,00 em 23/09 (set. pp. 38 e 40). Diferença de R$ 10.680,97 entre dotação e transferência isolada. A margem de inadimplência tem linha própria.</p>
 <p class="source-note"><strong>Fonte.</strong> Orçamento 2025/2026, item 7.1 e livro de setembro, pp. 38 e 40. <a href="revisao.html#reserva">Ver contexto e referências</a>.</p>
 </details>
-<div class="actions"><a href="#pendencia-f02">Link deste item</a><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
+<div class="actions"><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
 </div></details>
 <details class="issue tracked-issue" id="pendencia-f03" data-theme-filter="financas" data-status="parcial" data-priority="alta">
 <summary><span class="issue-heading"><span class="issue-code">F03 · Finanças e repasses</span><strong>Duas versões do Communy</strong><span class="amount">R$ 551,80 de diferença em receitas</span></span><span class="issue-badges"><span class="pill parcial">Parte esclarecida</span> <span class="issue-priority">Prioridade alta</span></span></summary>
@@ -122,7 +120,7 @@
 <p>As receitas do app somam R$ 551,80 a mais. O app inicia a reserva de janeiro R$ 551,80 abaixo do PDF (principal de R$ 49.807,67 frente a bruto de R$ 50.359,47); ambos chegam ao mesmo saldo de setembro. Despesas totais e conta corrente coincidem nos nove meses. Oito de 81 rubricas diferem. As parcelas Tokio de maio (R$ 1.662,72) e junho (R$ 1.628,25) coincidem exatamente com as diferenças administrativas nesses meses.</p>
 <p class="source-note"><strong>Fonte.</strong> Conferência dos balancetes e demonstrativos mensais. <a href="communy.html#comparacao">Ver contexto e referências</a>.</p>
 </details>
-<div class="actions"><a href="#pendencia-f03">Link deste item</a><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
+<div class="actions"><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
 </div></details>
 <details class="issue tracked-issue" id="pendencia-h02" data-theme-filter="historico" data-status="aberta" data-priority="alta">
 <summary><span class="issue-heading"><span class="issue-code">H02 · Patrimônio e outros</span><strong>Encargos e judicial</strong><span class="amount">R$ 3.829,16 em encargos de junho</span></span><span class="issue-badges"><span class="pill aberta">Falta resposta</span> <span class="issue-priority">Prioridade alta</span></span></summary>
@@ -132,7 +130,7 @@
 <p>Junho documenta R$ 3.829,16 em encargos fiscais e gás. Abatimento declarado de R$ 3.399,61 em junho e saída judicial líquida de R$ 3.847,87 em agosto têm trilhas separadas.</p>
 <p class="source-note"><strong>Fonte.</strong> Livros de junho e agosto e relatório final, pp. 9 e 11. <a href="relatorios/Relatorio-final-janeiro-a-setembro-2026.pdf#page=11">Ver contexto e referências</a>.</p>
 </details>
-<div class="actions"><a href="#pendencia-h02">Link deste item</a><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
+<div class="actions"><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
 </div></details>
 <details class="issue tracked-issue" id="pendencia-c04" data-theme-filter="contratos" data-status="parcial" data-priority="media">
 <summary><span class="issue-heading"><span class="issue-code">C04 · Contratos e seguro</span><strong>Tower apoio/manutenção</strong><span class="amount">R$ 3.571,48 brutos proporcionais</span></span><span class="issue-badges"><span class="pill parcial">Parte esclarecida</span></span></summary>
@@ -142,7 +140,7 @@
 <p>Contrato 084/2026 p. 4 prevê início em 20/08, condicionado à formalização. NF 187, livro de setembro pp. 169 e 255, menciona 01–31/08, indica bruto proporcional de R$ 3.571,48 e tem PIX líquido de R$ 3.106,02 na p. 254.</p>
 <p class="source-note"><strong>Fonte.</strong> Contrato 084/2026, p. 4 e livro de setembro, pp. 169 e 254–255. <a href="contratos.html">Ver contexto e referências</a>.</p>
 </details>
-<div class="actions"><a href="#pendencia-c04">Link deste item</a><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
+<div class="actions"><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
 </div></details>
 <details class="issue tracked-issue" id="pendencia-c05" data-theme-filter="contratos" data-status="parcial" data-priority="media">
 <summary><span class="issue-heading"><span class="issue-code">C05 · Contratos e seguro</span><strong>Communy e módulos</strong><span class="amount">R$ 8.265,00 pagos pelos módulos</span></span><span class="issue-badges"><span class="pill parcial">Parte esclarecida</span></span></summary>
@@ -152,7 +150,7 @@
 <p>Os R$ 1.119,10 recorrentes são pagamento separado. NF 1316 de julho (pp. 149–151) descreve seis módulos Bravas, primeira parte, bruto R$ 4.350,00 e líquido R$ 4.132,50. Agosto (pp. 153–155) traz segundo título e cópia da mesma nota. Pagamentos de módulos somam R$ 8.265,00.</p>
 <p class="source-note"><strong>Fonte.</strong> Proposta Communy e livros de julho, pp. 149–151, e agosto, pp. 153–155. <a href="contratos.html">Ver contexto e referências</a>.</p>
 </details>
-<div class="actions"><a href="#pendencia-c05">Link deste item</a><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
+<div class="actions"><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
 </div></details>
 <details class="issue tracked-issue" id="pendencia-c06" data-theme-filter="contratos" data-status="parcial" data-priority="media">
 <summary><span class="issue-heading"><span class="issue-code">C06 · Contratos e seguro</span><strong>Seguro Tokio</strong><span class="amount">R$ 70,84 de encargos conciliados</span></span><span class="issue-badges"><span class="pill parcial">Parte esclarecida</span></span></summary>
@@ -162,7 +160,7 @@
 <p>Apólice p. 4: prêmio de R$ 6.512,89. Débitos somam R$ 6.583,73. Abril tem R$ 36,37 em encargos; maio p. 186 discrimina R$ 32,57 de multa e R$ 1,90 de mora. Junho pp. 35, 72 e 80 e julho pp. 32, 83 e 86 fecham comprovante, boleto e valor. A composição dos R$ 70,84 está conciliada.</p>
 <p class="source-note"><strong>Fonte.</strong> Apólice, pp. 3–4, e livros de abril a julho, incluindo maio, p. 186. <a href="revisao.html#seguro">Ver contexto e referências</a>.</p>
 </details>
-<div class="actions"><a href="#pendencia-c06">Link deste item</a><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
+<div class="actions"><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
 </div></details>
 <details class="issue tracked-issue" id="pendencia-c07" data-theme-filter="contratos" data-status="aberta" data-priority="media">
 <summary><span class="issue-heading"><span class="issue-code">C07 · Contratos e seguro</span><strong>Elevadores e aditivos</strong><span class="amount">Três mensalidades de elevadores condicionadas ao aceite</span></span><span class="issue-badges"><span class="pill aberta">Falta resposta</span></span></summary>
@@ -172,7 +170,7 @@
 <p>New Elevadores p. 1 oferece três mensalidades zero condicionadas a fechamento até 20/07; última página é datada de 23/07. Facon recebeu R$ 3.800,00 em julho frente ao orçamento de R$ 2.200,00. A proposta de dois jardineiros de R$ 9.733,23 bate com a NF 25 de fevereiro, frente a contrato original com outro escopo.</p>
 <p class="source-note"><strong>Fonte.</strong> Contrato New Elevadores e livros de fevereiro e julho. <a href="contratos.html">Ver contexto e referências</a>.</p>
 </details>
-<div class="actions"><a href="#pendencia-c07">Link deste item</a><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
+<div class="actions"><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
 </div></details>
 <details class="issue tracked-issue" id="pendencia-d03" data-theme-filter="documentos" data-status="parcial" data-priority="media">
 <summary><span class="issue-heading"><span class="issue-code">D03 · Atas e certidões</span><strong>Regimento e instalação</strong><span class="amount">Regimento aprovado por capítulos</span></span><span class="issue-badges"><span class="pill parcial">Parte esclarecida</span></span></summary>
@@ -182,7 +180,7 @@
 <p>AGE de 15/02/2025, item 5, pp. 10–12 registra aprovação do Regimento Anexo III. A cópia recebida tem fecho que cita outro condomínio e a própria AGE tem divergência de ano no cabeçalho. A data da AGI pelo fecho é 15/12/2023, distinta da data exibida no app e do registro cartorial.</p>
 <p class="source-note"><strong>Fonte.</strong> AGE de 15/02/2025, item 5, e ata de instalação. <a href="lacunas.html">Ver contexto e referências</a>.</p>
 </details>
-<div class="actions"><a href="#pendencia-d03">Link deste item</a><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
+<div class="actions"><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
 </div></details>
 <details class="issue tracked-issue" id="pendencia-f04" data-theme-filter="financas" data-status="parcial" data-priority="media">
 <summary><span class="issue-heading"><span class="issue-code">F04 · Finanças e repasses</span><strong>Garantidora</strong><span class="amount">2,50% e R$ 1,50 por boleto</span></span><span class="issue-badges"><span class="pill parcial">Parte esclarecida</span></span></summary>
@@ -192,7 +190,7 @@
 <p>AGE de 18/11/2025 p. 3 e contrato LLZ pp. 5–6 indicam 2,50% e R$ 1,50 por boleto; os créditos passam de LLZ para Travessia e depois Garantia, os dois últimos históricos com o mesmo CNPJ. O contrato imprime 31/11/2027 como data final.</p>
 <p class="source-note"><strong>Fonte.</strong> AGE de 18/11/2025, p. 3 e contrato LLZ, pp. 5–6. <a href="revisao.html#contratos">Ver contexto e referências</a>.</p>
 </details>
-<div class="actions"><a href="#pendencia-f04">Link deste item</a><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
+<div class="actions"><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
 </div></details>
 <details class="issue tracked-issue" id="pendencia-f05" data-theme-filter="financas" data-status="parcial" data-priority="media">
 <summary><span class="issue-heading"><span class="issue-code">F05 · Finanças e repasses</span><strong>Mercado e inadimplência</strong><span class="amount">R$ 1.574,16 de repasse em setembro</span></span><span class="issue-badges"><span class="pill parcial">Parte esclarecida</span></span></summary>
@@ -202,7 +200,7 @@
 <p>AGE de 18/11/2025 p. 4 aprova Honest Market a 5% do faturamento. Em setembro JBE depositou R$ 1.574,16, igual a 5% das vendas de agosto. Os gráficos repetem a contagem de unidades inadimplentes.</p>
 <p class="source-note"><strong>Fonte.</strong> AGE de 18/11/2025, p. 4 e livro de setembro, pp. 38 e 42–44. <a href="revisao.html#contratos">Ver contexto e referências</a>.</p>
 </details>
-<div class="actions"><a href="#pendencia-f05">Link deste item</a><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
+<div class="actions"><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
 </div></details>
 <details class="issue tracked-issue" id="pendencia-h01" data-theme-filter="historico" data-status="parcial" data-priority="media">
 <summary><span class="issue-heading"><span class="issue-code">H01 · Patrimônio e outros</span><strong>Câmeras e versões</strong><span class="amount">R$ 6.059,10 incorporados aos balancetes</span></span><span class="issue-badges"><span class="pill parcial">Parte esclarecida</span></span></summary>
@@ -212,7 +210,7 @@
 <p>Abril p. 16 divergia em R$ 6.059,10 da despesa do demonstrativo; acumulados posteriores e Communy incorporam a correção. A rejeição de expansão em setembro diz respeito a outra proposta. Em março, o acumulado interno diverge R$ 5,74 do demonstrativo/app.</p>
 <p class="source-note"><strong>Fonte.</strong> Livro de abril, p. 16, e versões posteriores. <a href="revisao.html#cota">Ver contexto e referências</a>.</p>
 </details>
-<div class="actions"><a href="#pendencia-h01">Link deste item</a><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
+<div class="actions"><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
 </div></details>
 <details class="issue tracked-issue" id="pendencia-h03" data-theme-filter="historico" data-status="parcial" data-priority="media">
 <summary><span class="issue-heading"><span class="issue-code">H03 · Patrimônio e outros</span><strong>Extintores e reembolso</strong><span class="amount">R$ 14.590,00 pagos à WM Extintores</span></span><span class="issue-badges"><span class="pill parcial">Parte esclarecida</span></span></summary>
@@ -222,7 +220,7 @@
 <p>Quatro pagamentos à WM somam R$ 14.590,00. Cobrança posterior indica como vencida parcela aparentemente paga. Rastrear à parte o reembolso da intervenção mencionada em janeiro.</p>
 <p class="source-note"><strong>Fonte.</strong> Comprovantes e relatório final, p. 8. <a href="relatorios/Relatorio-final-janeiro-a-setembro-2026.pdf#page=8">Ver contexto e referências</a>.</p>
 </details>
-<div class="actions"><a href="#pendencia-h03">Link deste item</a><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
+<div class="actions"><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
 </div></details>
 <details class="issue tracked-issue" id="pendencia-h04" data-theme-filter="consumo" data-status="conciliada" data-priority="">
 <summary><span class="issue-heading"><span class="issue-code">H04 · Água e consumo</span><strong>Duplicidade de energia</strong><span class="amount">R$ 1.501,64 compensados</span></span><span class="issue-badges"><span class="pill conciliada">Esclarecido</span></span></summary>
@@ -232,7 +230,7 @@
 <p>R$ 327,29 compensados em março e R$ 1.174,35 em maio. Principal dos dois casos compensado.</p>
 <p class="source-note"><strong>Fonte.</strong> Faturas e baixas de março e maio. <a href="consumo.html#energia">Ver contexto e referências</a>.</p>
 </details>
-<div class="actions"><a href="#pendencia-h04">Link deste item</a><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
+<div class="actions"><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
 </div></details>
 <!-- itens:fim -->
 </div>
@@ -248,6 +246,6 @@
 </section>
 </div>
 </main>
-<footer><div class="shell footer-inner"><span>Vista das Paineiras · Comissão de moradores</span><span>Revisão de 4 de dezembro de 2026</span></div></footer>
+<footer><div class="shell footer-inner"><span>Vista das Paineiras · Comissão de moradores</span><span>Revisão financeira · janeiro a setembro de 2026</span><a href="documentos.html">Relatórios e documentos</a></div></footer>
 </body>
 </html>

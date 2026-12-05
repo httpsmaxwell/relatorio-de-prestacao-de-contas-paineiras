@@ -150,14 +150,12 @@ for (const button of dashboard.querySelectorAll('[data-copy]')) button.hidden = 
 dashboard.addEventListener('click', async event => {
   const button = event.target.closest('[data-copy]');
   if (!button) return;
-  const link = button.closest('.actions')?.querySelector('a');
-  if (!link) return;
+  const item = button.closest('.tracked-issue');
+  if (!item) return;
+  const link = new URL('#' + item.id, location.href).href;
   copyStatus.textContent = '';
-  if (await copyText(link.href)) copyStatus.textContent = 'Link do item copiado.';
-  else {
-    link.focus();
-    copyStatus.textContent = 'Abra o link deste item e copie o endereço pelo navegador.';
-  }
+  if (await copyText(link)) copyStatus.textContent = 'Link do item copiado.';
+  else copyStatus.textContent = 'Não foi possível copiar automaticamente. Abra o item e copie o endereço da página.';
 });
 window.addEventListener('hashchange', openLinkedItem);
 syncInitialPriority();

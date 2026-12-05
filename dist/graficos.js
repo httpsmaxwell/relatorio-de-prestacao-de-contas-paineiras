@@ -50,8 +50,15 @@ function paintChart(target, host) {
   const readings = datasets.flatMap(item => item.values);
   const lower = minimum ?? Math.min(0, ...readings);
   const upper = maximum ?? Math.max(1, ...readings) * 1.07;
-  const ticks = [...new Set([lower, lower + (upper - lower) / 2, upper, 0])].sort((a, b) => a - b)
-    .filter(tick => tick === 0 || Math.abs(tick) >= (upper - lower) * .07);
+  const span = upper - lower;
+  const rawStep = span / 4;
+  const magnitude = 10 ** Math.floor(Math.log10(Math.max(rawStep, 1)));
+  const fraction = rawStep / magnitude;
+  const niceStep = (fraction <= 1 ? 1 : fraction <= 2 ? 2 : fraction <= 2.5 ? 2.5 : fraction <= 5 ? 5 : 10) * magnitude;
+  const ticks = [];
+  for (let tick = Math.ceil(lower / niceStep) * niceStep; tick <= upper + niceStep * 1e-8; tick += niceStep) ticks.push(tick);
+  if (lower < 0 && upper > 0 && !ticks.some(tick => Math.abs(tick) < niceStep * 1e-8)) ticks.push(0);
+  ticks.sort((a, b) => a - b);
   const tickLabels = ticks.map(value => axisFormatter(value));
   if (axisMeasure) {
     const style = getComputedStyle(target);
@@ -91,7 +98,7 @@ function paintChart(target, host) {
     return '<text class="plot-value" x="' + safeX + '" y="' + cy + '">' + text + '</text>';
   };
   const background = selected === null ? '' :
-    '<rect class="plot-sel" x="' + (x(selected) - stride / 2 + 2) + '" y="5" width="' + (stride - 4) + '" height="262" rx="6"/>';
+    '<rect class="plot-sel" x="' + (x(selected) - stride / 2 + 2) + '" y="5" width="' + (stride - 4) + '" height="' + (height - 7) + '" rx="6"/>';
   const grid = ticks.map((value, index) =>
     '<line class="' + (value === 0 ? 'plot-zero' : 'plot-grid') + '" x1="' + offset + '" x2="' + (width - gutter) +
     '" y1="' + y(value) + '" y2="' + y(value) + '"/><text class="plot-axis" x="' + (offset - 8) + '" y="' + (y(value) + 4) + '">' +

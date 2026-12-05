@@ -98,7 +98,7 @@ def card(item):
 <p>{escape(item.fact)}</p>
 <p class="source-note"><strong>Fonte.</strong> {escape(item.source)}. <a href="{escape(item.reference)}">Ver contexto e referências</a>.</p>
 </details>
-<div class="actions"><a href="#{item.anchor}">Link deste item</a><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
+<div class="actions"><button class="button secondary" data-copy="item" type="button" hidden>Copiar link</button></div>
 </div></details>"""
 
 

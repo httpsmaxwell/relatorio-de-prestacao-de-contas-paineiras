@@ -79,7 +79,7 @@ if(article==='contratos') {
   function showVendors(){
     const items=vendorItems.filter(item=>vendorFilter.value==='todos'||vendorFilter.value===item[1]);
     document.querySelector('#vendor-count').textContent=items.length+' pagamentos na seleção';
-    document.querySelector('#vendor-table').innerHTML=rowsTable(['Pago em','Serviço','Empresa na nota','Competência','Líquido pago','Referência'],items.map(([month,service,vendor,period,value,source])=>[month,service,vendor,period,asMoney(value),source]));
+    document.querySelector('#vendor-table').innerHTML=rowsTable(['Mês','Serviço','Empresa na nota','Competência','Líquido pago','Referência'],items.map(([month,service,vendor,period,value,source])=>[month,service,vendor,period,asMoney(value),source]));
   }
   vendorFilter.addEventListener('change',showVendors);
   showVendors();
